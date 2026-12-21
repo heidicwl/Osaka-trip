@@ -322,17 +322,19 @@
     }
     .stop-links a { font-size: 12px; font-weight: 800; color: var(--blue); text-decoration: none; }
 
-    .edit-map-btn {
+    .edit-map-btn, .mini-btn {
       border: 1.8px solid var(--ink);
       border-radius: 8px;
       background: var(--yellow-soft);
-      padding: 2px 8px;
+      padding: 3px 8px;
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
+    .mini-btn.danger { background: var(--rose); }
+    .mini-btn.primary { background: var(--blue); color: #fff; }
 
-    .map-editor {
+    .map-editor, .ci-editor {
       margin-top: 8px;
       padding: 10px;
       border: 2px dashed var(--ink);
@@ -340,8 +342,8 @@
       background: #fafaf9;
       display: none;
     }
-    .map-editor.open { display: block; }
-    .map-editor-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .map-editor.open, .ci-editor.open { display: block; }
+    .map-editor-actions, .ci-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
 
     .card {
       border: var(--border);
@@ -354,7 +356,31 @@
     .card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 900; }
     .card p { margin: 4px 0; font-size: 13px; color: var(--muted); }
 
-    .flight-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+    .flight-box {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #fafaf9;
+      margin-top: 8px;
+    }
+    .flight-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .flight-route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+    }
+
     .weather-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     .w-card { border: var(--border); border-radius: 14px; background: #fff; box-shadow: var(--shadow-sm); padding: 11px; }
     .w-temp { font-size: 24px; font-weight: 900; color: var(--blue); }
@@ -388,6 +414,18 @@
       cursor: pointer;
     }
     .check-item.done { background: #f4f4f5; color: var(--muted); text-decoration: line-through; }
+
+    .ci-card {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .ci-card.done .ci-title { color: var(--muted); text-decoration: line-through; }
+    .ci-top { display: flex; align-items: center; gap: 8px; }
+    .ci-toggle { cursor: pointer; font-size: 16px; line-height: 1; }
+    .ci-title { flex: 1; font-size: 13.5px; font-weight: 800; }
 
     .btn { border-radius: 12px; padding: 8px 12px; font-size: 12.5px; background: var(--yellow); box-shadow: var(--shadow-sm); }
     .btn.primary { background: var(--blue); color: #fff; }
@@ -461,17 +499,30 @@
     <section id="panel-stay" class="panel">
       <div class="card" id="flightsCard">
         <h3>✈️ 航班明細</h3>
-        <div class="flight-route">
-          <div><b>桃園機場（T1）</b><br><small>12/26 09:00</small></div>
-          <div><b>SL396</b><br><small>02h20m</small></div>
-          <div><b>關西機場（T1）</b><br><small>12/26 12:20</small></div>
+        <div class="flight-box">
+          <div class="flight-meta">
+            <span class="tag blue">去程・SL396</span>
+            <span>⏱️ 02h20m</span>
+          </div>
+          <div class="flight-route">
+            <div><b>桃園機場（T1）</b><br><small>🛫 起飛 12/26 09:00</small></div>
+            <div><b>→</b></div>
+            <div><b>關西機場（T1）</b><br><small>🛬 降落 12/26 12:20</small></div>
+          </div>
         </div>
-        <hr style="border:0;border-top:1.5px dashed #d4d4d8;margin:10px 0;">
-        <div class="flight-route">
-          <div><b>關西機場（T1）</b><br><small>01/03 13:40</small></div>
-          <div><b>SL397</b><br><small>03h00m</small></div>
-          <div><b>桃園機場（T1）</b><br><small>01/03 15:40</small></div>
+
+        <div class="flight-box">
+          <div class="flight-meta">
+            <span class="tag peach">回程・SL397</span>
+            <span>⏱️ 03h00m</span>
+          </div>
+          <div class="flight-route">
+            <div><b>關西機場（T1）</b><br><small>🛫 起飛 01/03 13:40</small></div>
+            <div><b>→</b></div>
+            <div><b>桃園機場（T1）</b><br><small>🛬 降落 01/03 15:40</small></div>
+          </div>
         </div>
+
         <p style="margin-top:10px;">• <b>南海電鐵 Rapi:t / 特急</b>：往難波/心齋橋最快（約 38 分鐘）。<br>• <b>JR 關空快速 / Haruka</b>：直奔天王寺、大阪或京都。</p>
       </div>
 
@@ -595,7 +646,7 @@
           { time: "11:00", name: "嵯峨野嵐山小火車", transit: "嵯峨嵐山 → 龜岡", note: "欣賞保津川溪谷冬日景致。" },
           { time: "12:00", name: "保津川漂流遊船", note: "航程約 1.5–2 小時，河面風大請防風保暖。" },
           { time: "14:00", name: "嵐山竹林小徑", meal: "午餐自理", note: "下午自由活動2.5小時。" },
-          { time: "16:30", name: "回大阪", transit: "坐遊覽車", note: "可補眠，車程約3小時。" },
+          { time: "16:30", name: "回大阪", transit: "坐遊覽車", note: "可補眠，車程約3小時。", hideMap: true },
           { time: "19:30", name: "蟹道樂 道頓堀東店", meal: "晚餐自理", note: "解散下車後，可先吃飯/前往西九條住宿。" }
         ]
       },
@@ -681,7 +732,7 @@
       { group: "🧴 盥洗、保養用品", items: ["保養品", "化妝品(非必需)", "防曬", "衛生棉(非必需)", "牙刷、牙膏", "面紙、濕紙巾", "隱眼+沖洗液", "眼鏡", "太陽眼鏡🕶️"] }
     ];
 
-    const KEY = "osaka_handbook_neo_v5";
+    const KEY = "osaka_handbook_neo_v6";
     const defaultState = {
       dayIdx: 0,
       bookmarks: [],
@@ -689,13 +740,14 @@
       checks: {},
       customPrep: [],
       checkins: [
-        { name: "NY 起司奶油脆餅", area: "大阪", note: "", done: false }
+        { id: "ci-init-1", name: "NY 起司奶油脆餅", area: "大阪", note: "", done: false }
       ]
     };
 
     let state;
     try {
       state = { ...defaultState, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+      state.checkins = (state.checkins || []).map((c, idx) => ({ id: c.id || `ci-${idx}-${Date.now()}`, ...c }));
     } catch {
       state = structuredClone(defaultState);
     }
@@ -710,7 +762,8 @@
     }
 
     const save = () => { if (!isReadonly) localStorage.setItem(KEY, JSON.stringify(state)); };
-    const openEditors = new Set();
+    const openMapEditors = new Set();
+    const openCiEditors = new Set();
 
     function openTab(name) {
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
@@ -758,9 +811,9 @@
       tl.innerHTML = rows.map(({ s, rawIdx }) => {
         const key = `${state.dayIdx}-${rawIdx}`;
         const saved = state.bookmarks.includes(key);
-        const isCustomMap = Boolean(state.mapOverrides[key]);
         const mapUrl = getMapUrl(s, key);
-        const editorOpen = !isReadonly && openEditors.has(key);
+        const editorOpen = !isReadonly && openMapEditors.has(key);
+        const showMap = !(d.date === "12/27" && (s.hideMap || s.name.trim() === "回大阪"));
 
         return `
           <div class="stop">
@@ -774,20 +827,21 @@
               <div class="tags">
                 ${s.transit ? `<span class="tag blue">🚇 ${s.transit}</span>` : ""}
                 ${s.meal ? `<span class="tag peach">🍽️ ${s.meal}</span>` : ""}
-                ${isCustomMap ? `<span class="tag yellow">📌 自訂地圖</span>` : ""}
               </div>
               ${s.note ? `<div class="stop-note">💡 ${s.note}</div>` : ""}
-              <div class="stop-links">
-                <a target="_blank" rel="noopener" href="${mapUrl}">📍 Google Maps</a>
-                <button class="edit-map-btn edit-only" data-edit="${key}">✏️ 改地圖</button>
-              </div>
-              <div class="map-editor edit-only ${editorOpen ? "open" : ""}" data-editor="${key}">
-                <input class="input" type="url" placeholder="貼上新的 Google Maps 連結..." value="${state.mapOverrides[key] || ""}" />
-                <div class="map-editor-actions">
-                  <button class="btn primary" data-save-map="${key}">儲存</button>
-                  <button class="btn" data-clear-map="${key}">還原預設</button>
+              ${showMap ? `
+                <div class="stop-links">
+                  <a target="_blank" rel="noopener" href="${mapUrl}">📍 Google Maps</a>
+                  <button class="edit-map-btn edit-only" data-edit="${key}">✏️ 改地圖</button>
                 </div>
-              </div>
+                <div class="map-editor edit-only ${editorOpen ? "open" : ""}" data-editor="${key}">
+                  <input class="input" type="url" placeholder="貼上新的 Google Maps 連結..." value="${state.mapOverrides[key] || ""}" />
+                  <div class="map-editor-actions">
+                    <button class="mini-btn primary" data-save-map="${key}">儲存</button>
+                    <button class="mini-btn" data-clear-map="${key}">還原預設</button>
+                  </div>
+                </div>
+              ` : ""}
             </div>
           </div>
         `;
@@ -802,7 +856,7 @@
 
         tl.querySelectorAll(".edit-map-btn").forEach(b => b.addEventListener("click", () => {
           const k = b.dataset.edit;
-          if (openEditors.has(k)) openEditors.delete(k); else openEditors.add(k);
+          if (openMapEditors.has(k)) openMapEditors.delete(k); else openMapEditors.add(k);
           renderDay();
         }));
 
@@ -811,14 +865,14 @@
           const inp = tl.querySelector(`[data-editor="${k}"] input`);
           const val = inp.value.trim();
           if (val) state.mapOverrides[k] = val; else delete state.mapOverrides[k];
-          openEditors.delete(k);
+          openMapEditors.delete(k);
           save(); renderDay();
         }));
 
         tl.querySelectorAll("[data-clear-map]").forEach(b => b.addEventListener("click", () => {
           const k = b.dataset.clearMap;
           delete state.mapOverrides[k];
-          openEditors.delete(k);
+          openMapEditors.delete(k);
           save(); renderDay();
         }));
       }
@@ -856,24 +910,78 @@
     function renderCheckins() {
       const f = document.getElementById("ciFilter").value;
       const list = state.checkins.filter(c => f === "全部" || c.area === f);
-      document.getElementById("ciList").innerHTML = list.map((c, i) => {
+      document.getElementById("ciList").innerHTML = list.map(c => {
         const isUrl = /^https?:\/\//i.test(c.note || "");
         const noteHtml = c.note
-          ? (isUrl ? ` <a href="${c.note}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 地圖</a>` : ` <small style="color:var(--muted);">(${c.note})</small>`)
+          ? (isUrl ? ` <a href="${c.note}" target="_blank" rel="noopener">📍 地圖</a>` : ` <small style="color:var(--muted);">(${c.note})</small>`)
           : "";
+        const isEditing = !isReadonly && openCiEditors.has(c.id);
+
         return `
-          <div class="check-item ${c.done ? "done" : ""}" data-i="${i}">
-            <span>${c.done ? "✅" : "🛍️"}</span>
-            <span style="flex:1;"><b>${c.name}</b>${noteHtml}</span>
-            <span class="tag">${c.area}</span>
+          <div class="ci-card ${c.done ? "done" : ""}" data-id="${c.id}">
+            <div class="ci-top">
+              <span class="ci-toggle" data-toggle="${c.id}">${c.done ? "✅" : "🛍️"}</span>
+              <span class="ci-title"><b>${c.name}</b>${noteHtml}</span>
+              <span class="tag">${c.area}</span>
+              <button class="mini-btn edit-only" data-edit-ci="${c.id}">✏️ 編輯</button>
+              <button class="mini-btn danger edit-only" data-del-ci="${c.id}">🗑️</button>
+            </div>
+            <div class="ci-editor edit-only ${isEditing ? "open" : ""}" data-ci-editor="${c.id}">
+              <input class="input ci-edit-name" value="${c.name.replace(/"/g, "&quot;")}" placeholder="品項名稱" style="margin-bottom:6px;" />
+              <div class="row-2" style="grid-template-columns:1fr 110px;margin-top:0;">
+                <input class="input ci-edit-note" value="${(c.note || "").replace(/"/g, "&quot;")}" placeholder="Google Maps 連結或備註" />
+                <select class="select ci-edit-area">
+                  <option value="大阪" ${c.area === "大阪" ? "selected" : ""}>大阪</option>
+                  <option value="京都" ${c.area === "京都" ? "selected" : ""}>京都</option>
+                  <option value="奈良" ${c.area === "奈良" ? "selected" : ""}>奈良</option>
+                </select>
+              </div>
+              <div class="ci-actions">
+                <button class="mini-btn primary" data-save-ci="${c.id}">儲存</button>
+                <button class="mini-btn" data-cancel-ci="${c.id}">取消</button>
+              </div>
+            </div>
           </div>
         `;
       }).join("");
 
       if (!isReadonly) {
-        document.querySelectorAll("#ciList .check-item").forEach(el => el.addEventListener("click", () => {
-          const item = list[Number(el.dataset.i)];
+        document.querySelectorAll("[data-toggle]").forEach(el => el.addEventListener("click", () => {
+          const item = state.checkins.find(x => x.id === el.dataset.toggle);
+          if (!item) return;
           item.done = !item.done;
+          save(); renderCheckins();
+        }));
+
+        document.querySelectorAll("[data-edit-ci]").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.dataset.editCi;
+          if (openCiEditors.has(id)) openCiEditors.delete(id); else openCiEditors.add(id);
+          renderCheckins();
+        }));
+
+        document.querySelectorAll("[data-cancel-ci]").forEach(btn => btn.addEventListener("click", () => {
+          openCiEditors.delete(btn.dataset.cancelCi);
+          renderCheckins();
+        }));
+
+        document.querySelectorAll("[data-save-ci]").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.dataset.saveCi;
+          const card = document.querySelector(`[data-ci-editor="${id}"]`);
+          const item = state.checkins.find(x => x.id === id);
+          if (!card || !item) return;
+          const nextName = card.querySelector(".ci-edit-name").value.trim();
+          if (!nextName) return;
+          item.name = nextName;
+          item.note = card.querySelector(".ci-edit-note").value.trim();
+          item.area = card.querySelector(".ci-edit-area").value;
+          openCiEditors.delete(id);
+          save(); renderCheckins();
+        }));
+
+        document.querySelectorAll("[data-del-ci]").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.dataset.delCi;
+          state.checkins = state.checkins.filter(x => x.id !== id);
+          openCiEditors.delete(id);
           save(); renderCheckins();
         }));
       }
@@ -894,7 +1002,7 @@
       const note = document.getElementById("ciNote").value.trim();
       const area = document.getElementById("ciArea").value;
       if (!name) return;
-      state.checkins.unshift({ name, note, area, done: false });
+      state.checkins.unshift({ id: `ci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, name, note, area, done: false });
       document.getElementById("ciName").value = "";
       document.getElementById("ciNote").value = "";
       save(); renderCheckins();
