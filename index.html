@@ -73,34 +73,11 @@
     .btn-menu { height: 38px; padding: 0 12px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); font-size: 13px; }
     .btn-circle:active, .btn-menu:active, .btn:active, .tab:active, .date-node:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141414; }
 
-    .quick-pills {
-      display: flex;
-      gap: 8px;
-      padding: 10px 14px;
-      overflow-x: auto;
-      background: #fafaf9;
-      border-bottom: var(--border);
-      scrollbar-width: none;
-    }
-    .quick-pills::-webkit-scrollbar { display: none; }
-
-    .pill-chip {
-      flex-shrink: 0;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 2px solid var(--ink);
-      background: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      padding: 10px 12px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      padding: 10px 10px;
       background: var(--bg);
       border-bottom: var(--border);
     }
@@ -108,13 +85,14 @@
     .tab {
       background: #fff;
       border-radius: 12px;
-      padding: 8px 4px;
-      font-size: 12px;
+      padding: 8px 3px;
+      font-size: 11px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
+      line-height: 1.25;
     }
     .tab.active { background: var(--blue); color: #fff; }
 
@@ -443,9 +421,9 @@
 
     <nav class="tabs">
       <button class="tab active" data-tab="itinerary"><span>🗓️</span>每日行程</button>
-      <button class="tab" data-tab="stay"><span>🏨</span>航班、住宿、天氣</button>
+      <button class="tab" data-tab="stay"><span>🏨</span>航班住宿</button>
       <button class="tab" data-tab="weather"><span>🌞</span>即時天氣</button>
-      <button class="tab" data-tab="prep"><span>🧳</span>收拾行李進度表</button>
+      <button class="tab" data-tab="prep"><span>🧳</span>行李進度</button>
       <button class="tab" data-tab="checkin"><span>📍</span>購買清單</button>
     </nav>
 
@@ -491,14 +469,38 @@
         <p style="margin-top:10px;">• <b>南海電鐵 Rapi:t / 特急</b>：往難波/心齋橋最快（約 38 分鐘）。<br>• <b>JR 關空快速 / Haruka</b>：直奔天王寺、大阪或京都。</p>
       </div>
 
-    <!-- 2. 獨立天氣分頁 -->
+      <div id="hotelsBox">
+        <div class="card">
+          <div class="tag yellow" style="margin-bottom:6px;">📅 2026/12/26–12/27</div>
+          <h3>🏨 Fuji Hotel Kyoto Gojo</h3>
+          <p>📍 Kyoto, Shimogyo Ward, Kagiyacho, 330番地</p>
+          <p>📞 +81-753665865 ｜ <b style="color:#059669;">入住 1 晚</b></p>
+          <div class="stop-links"><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/zyT1W3N9eSv3mGMy8">📍 Google Maps</a></div>
+        </div>
+        <div class="card">
+          <div class="tag yellow" style="margin-bottom:6px;">📅 2026/12/27–12/29</div>
+          <h3>🏠 西九條包棟/公寓式住宅</h3>
+          <p>📍 1-chōme-9-4 Nishikujō, 此花區, 大阪市</p>
+          <p>📞 Airbnb ｜ <b style="color:#059669;">入住 2 晚（近 USJ，可洗衣服）</b></p>
+          <div class="stop-links"><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/4PYoxR5BxonHSz3A8">📍 Google Maps</a></div>
+        </div>
+        <div class="card">
+          <div class="tag yellow" style="margin-bottom:6px;">📅 2026/12/29–2027/01/03</div>
+          <h3>🏢 難波南JUNCTION</h3>
+          <p>📍 2-chōme-9-9 Ebisuhonmachi, 浪速區, 大阪市</p>
+          <p>📞 +81-8032299588 ｜ <b style="color:#059669;">入住 5 晚（2張雙人床，可洗衣服）</b></p>
+          <div class="stop-links"><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/BjtbseUjruJs1JjP6">📍 Google Maps</a></div>
+        </div>
+      </div>
+    </section>
+
     <section id="panel-weather" class="panel">
       <div class="card" style="background:var(--yellow-soft);">
         <h3>🌤️ 關西即時天氣（Open-Meteo）</h3>
         <p>冬季出遊防寒、保暖不可少；旅行日當天再看最準，天氣預報不是神諭，別跟它硬剛。</p>
         <button class="btn" id="refreshWeatherBtn" style="margin-top:6px;">🔄 重新抓取天氣</button>
       </div>
-      
+
       <div id="weatherBox">
         <div class="weather-grid">
           <div class="w-card" data-lat="34.666" data-lon="135.502">
@@ -523,30 +525,6 @@
           </div>
         </div>
       </div>
-
-      <div id="hotelsBox">
-        <div class="card">
-          <div class="tag yellow" style="margin-bottom:6px;">📅 2026/12/26–12/27</div>
-          <h3>🏨 Fuji Hotel Kyoto Gojo</h3>
-          <p>📍 Kyoto, Shimogyo Ward, Kagiyacho, 330番地</p>
-          <p>📞 +81-753665865 ｜ <b style="color:#059669;">入住 1 晚</b></p>
-          <div class="stop-links"><a target="_blank" href="https://maps.app.goo.gl/zyT1W3N9eSv3mGMy8">📍 Google Maps</a></div>
-        </div>
-        <div class="card">
-          <div class="tag yellow" style="margin-bottom:6px;">📅 2026/12/27–12/29</div>
-          <h3>🏠 西九條包棟/公寓式住宅</h3>
-          <p>📍 1-chōme-9-4 Nishikujō, 此花區, 大阪市</p>
-          <p>📞 Airbnb ｜ <b style="color:#059669;">入住 2 晚（近 USJ，可洗衣服）</b></p>
-          <div class="stop-links"><a target="_blank" href="https://maps.app.goo.gl/4PYoxR5BxonHSz3A8">📍 Google Maps</a></div>
-        </div>
-        <div class="card">
-          <div class="tag yellow" style="margin-bottom:6px;">📅 2026/12/29–2027/01/03</div>
-          <h3>🏢 難波南JUNCTION</h3>
-          <p>📍 2-chōme-9-9 Ebisuhonmachi, 浪速區, 大阪市</p>
-          <p>📞 +81-8032299588 ｜ <b style="color:#059669;">入住 5 晚（2張雙人床，可洗衣服）</b></p>
-          <div class="stop-links"><a target="_blank" href="https://maps.app.goo.gl/BjtbseUjruJs1JjP6">📍 Google Maps</a></div>
-        </div>
-      </div>
     </section>
 
     <section id="panel-prep" class="panel">
@@ -569,14 +547,14 @@
         <h3>📍 新增購買清單</h3>
         <input class="input" id="ciName" placeholder="品項：NY 起司奶油脆餅" style="margin-bottom:8px;" />
         <div class="row-2" style="grid-template-columns:1fr 110px;">
-          <input class="input" id="ciNote" placeholder="google map 連結（選填）" />
+          <input class="input" id="ciNote" placeholder="Google Maps 連結或備註（選填）" />
           <select class="select" id="ciArea">
             <option value="大阪">大阪</option>
             <option value="京都">京都</option>
             <option value="奈良">奈良</option>
           </select>
         </div>
-        <button class="btn primary" id="addCiBtn" style="width:100%;margin-top:8px;">+ 新增打卡地點</button>
+        <button class="btn primary" id="addCiBtn" style="width:100%;margin-top:8px;">+ 新增購買項目</button>
       </div>
       <div class="filter-bar">
         <strong style="font-size:13px;">購買清單</strong>
@@ -710,6 +688,28 @@
       { group: "👕 個人衣物", items: ["衣服", "褲子", "防寒/防風外套", "毛帽", "圍巾（非必需）", "內衣褲", "襪子", "內搭 / 打底", "折疊傘", "常備藥(腸胃、感冒藥)", "口罩"] },
       { group: "🧴 盥洗、保養用品", items: ["保養品", "化妝品(非必需)", "防曬", "衛生棉(非必需)", "牙刷、牙膏", "面紙、濕紙巾", "隱眼+沖洗液", "眼鏡", "太陽眼鏡🕶️"] }
     ];
+
+    const KEY = "osaka_handbook_neo_v4";
+    const defaultState = {
+      dayIdx: 0,
+      bookmarks: [],
+      mapOverrides: {},
+      checks: {},
+      customPrep: [],
+      checkins: [
+        { name: "NY 起司奶油脆餅", area: "大阪", note: "", done: false }
+      ]
+    };
+
+    let state;
+    try {
+      state = { ...defaultState, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+    } catch {
+      state = structuredClone(defaultState);
+    }
+
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+    const openEditors = new Set();
 
     function openTab(name) {
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
@@ -851,13 +851,19 @@
     function renderCheckins() {
       const f = document.getElementById("ciFilter").value;
       const list = state.checkins.filter(c => f === "全部" || c.area === f);
-      document.getElementById("ciList").innerHTML = list.map((c, i) => `
-        <div class="check-item ${c.done ? "done" : ""}" data-i="${i}">
-          <span>${c.done ? "✅" : "📍"}</span>
-          <span style="flex:1;"><b>${c.name}</b>${c.note ? ` <small style="color:var(--muted);">(${c.note})</small>` : ""}</span>
-          <span class="tag">${c.area}</span>
-        </div>
-      `).join("");
+      document.getElementById("ciList").innerHTML = list.map((c, i) => {
+        const isUrl = /^https?:\/\//i.test(c.note || "");
+        const noteHtml = c.note
+          ? (isUrl ? ` <a href="${c.note}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 地圖</a>` : ` <small style="color:var(--muted);">(${c.note})</small>`)
+          : "";
+        return `
+          <div class="check-item ${c.done ? "done" : ""}" data-i="${i}">
+            <span>${c.done ? "✅" : "🛍️"}</span>
+            <span style="flex:1;"><b>${c.name}</b>${noteHtml}</span>
+            <span class="tag">${c.area}</span>
+          </div>
+        `;
+      }).join("");
       document.querySelectorAll("#ciList .check-item").forEach(el => el.addEventListener("click", () => {
         const item = list[Number(el.dataset.i)];
         item.done = !item.done;
@@ -931,20 +937,24 @@
     tick(); setInterval(tick, 1000);
 
     const codeMap = {0:"晴朗",1:"大致晴朗",2:"局部多雲",3:"陰天",45:"霧",61:"小雨",63:"中雨",71:"小雪",80:"陣雨"};
-    document.querySelectorAll("[data-lat]").forEach(async card => {
-      try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${card.dataset.lat}&longitude=${card.dataset.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1`);
-        const data = await res.json();
-        card.querySelector(".w-temp").textContent = Math.round(data.current.temperature_2m) + "°C";
-        card.querySelector(".w-code").textContent = codeMap[data.current.weather_code] || "更新";
-        card.querySelector(".w-rain").textContent = (data.daily.precipitation_probability_max?.[0] ?? "--") + "%";
-        card.querySelector(".w-wind").textContent = Math.round(data.current.wind_speed_10m ?? 0) + "km/h";
-      } catch {
-        card.querySelector(".w-code").textContent = "離線";
-      }
-    });
+    async function loadWeather() {
+      await Promise.all([...document.querySelectorAll("[data-lat]")].map(async card => {
+        card.querySelector(".w-code").textContent = "載入中";
+        try {
+          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${card.dataset.lat}&longitude=${card.dataset.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1`);
+          const data = await res.json();
+          card.querySelector(".w-temp").textContent = Math.round(data.current.temperature_2m) + "°C";
+          card.querySelector(".w-code").textContent = codeMap[data.current.weather_code] || "更新";
+          card.querySelector(".w-rain").textContent = (data.daily.precipitation_probability_max?.[0] ?? "--") + "%";
+          card.querySelector(".w-wind").textContent = Math.round(data.current.wind_speed_10m ?? 0) + "km/h";
+        } catch {
+          card.querySelector(".w-code").textContent = "離線";
+        }
+      }));
+    }
+    document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
 
-    renderDay(); renderPrep(); renderCheckins();
+    renderDay(); renderPrep(); renderCheckins(); loadWeather();
   </script>
 </body>
 </html>
