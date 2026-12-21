@@ -55,23 +55,50 @@
       padding: 16px 16px 12px;
       background: #fff;
       border-bottom: var(--border);
+      flex-wrap: wrap;
     }
 
     .trip-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
     .trip-sub { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
 
-    .top-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .top-actions { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
 
-    .btn-circle, .btn-menu, .btn, .tab, .date-node {
+    .btn, .tab, .date-node {
       border: var(--border);
       color: var(--ink);
       font-weight: 800;
       cursor: pointer;
     }
 
-    .btn-circle { width: 38px; height: 38px; border-radius: 50%; background: var(--yellow); box-shadow: var(--shadow-sm); font-size: 16px; }
-    .btn-menu { height: 38px; padding: 0 12px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); font-size: 13px; }
-    .btn-circle:active, .btn-menu:active, .btn:active, .tab:active, .date-node:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141414; }
+    .readonly-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: var(--border);
+      background: var(--yellow);
+      box-shadow: var(--shadow-sm);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .readonly-link.active { background: var(--mint); }
+    .readonly-link:active, .btn:active, .tab:active, .date-node:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141414; }
+
+    .readonly-banner {
+      display: none;
+      padding: 8px 14px;
+      background: var(--mint);
+      border-bottom: var(--border);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    body.readonly .readonly-banner { display: block; }
+    body.readonly .edit-only { display: none !important; }
 
     .tabs {
       display: grid;
@@ -366,28 +393,6 @@
     .btn.primary { background: var(--blue); color: #fff; }
     .row-2 { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
 
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-    .drawer-backdrop.open { display: flex; }
-    .drawer {
-      width: 100%;
-      max-width: 540px;
-      background: var(--paper);
-      border-top: var(--border);
-      border-left: var(--border);
-      border-right: var(--border);
-      border-radius: 22px 22px 0 0;
-      padding: 16px;
-    }
-    .drawer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-
     #topBtn {
       position: fixed;
       right: 16px;
@@ -411,8 +416,14 @@
     <header class="topbar">
       <div>
         <h1 class="trip-title">大阪旅遊行程</h1>
-        <div class="trip-sub">2026/12/26 – 2027/01/03｜9天8夜。大阪/京都/奈良</div>
+        <div class="trip-sub">2026/12/26 – 2027/01/03｜9天8夜・大阪/京都/奈良</div>
       </div>
+      <div class="top-actions">
+        <a class="readonly-link" id="readonlyLink" href="?view=readonly">👁️ 只供閱覽連結</a>
+      </div>
+    </header>
+
+    <div class="readonly-banner">👁️ 目前為「只供閱覽」模式（已停用編輯、新增與勾選修改）</div>
 
     <nav class="tabs">
       <button class="tab active" data-tab="itinerary"><span>🗓️</span>每日行程</button>
@@ -529,7 +540,7 @@
           <strong id="prepStat">0 / 0</strong>
         </div>
         <div class="progress-box"><div class="progress-fill" id="prepBar"></div></div>
-        <div class="row-2">
+        <div class="row-2 edit-only">
           <input class="input" id="customPrepInput" placeholder="新增自訂攜帶物品..." />
           <button class="btn primary" id="addPrepBtn">+ 新增</button>
         </div>
@@ -538,7 +549,7 @@
     </section>
 
     <section id="panel-checkin" class="panel">
-      <div class="card">
+      <div class="card edit-only">
         <h3>📍 新增購買清單</h3>
         <input class="input" id="ciName" placeholder="品項：NY 起司奶油脆餅" style="margin-bottom:8px;" />
         <div class="row-2" style="grid-template-columns:1fr 110px;">
@@ -564,20 +575,6 @@
     </section>
 
     <footer>© 2026–2027 大阪跨年小本本 🚀 祝旅途愉快！</footer>
-  </div>
-
-  <div class="drawer-backdrop" id="drawer">
-    <div class="drawer">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>快速跳轉與工具</strong>
-        <button class="btn" id="closeDrawer">關閉</button>
-      </div>
-      <div class="drawer-grid" id="drawerDays"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-        <button class="btn" id="exportMapsBtn">📋 複製地圖連結 JSON</button>
-        <button class="btn" id="resetAllBtn" style="background:var(--rose);">重設本機資料</button>
-      </div>
-    </div>
   </div>
 
   <button id="topBtn">▲</button>
@@ -684,7 +681,7 @@
       { group: "🧴 盥洗、保養用品", items: ["保養品", "化妝品(非必需)", "防曬", "衛生棉(非必需)", "牙刷、牙膏", "面紙、濕紙巾", "隱眼+沖洗液", "眼鏡", "太陽眼鏡🕶️"] }
     ];
 
-    const KEY = "osaka_handbook_neo_v4";
+    const KEY = "osaka_handbook_neo_v5";
     const defaultState = {
       dayIdx: 0,
       bookmarks: [],
@@ -703,7 +700,16 @@
       state = structuredClone(defaultState);
     }
 
-    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+    const isReadonly = new URLSearchParams(location.search).get("view") === "readonly";
+    if (isReadonly) {
+      document.body.classList.add("readonly");
+      const link = document.getElementById("readonlyLink");
+      link.classList.add("active");
+      link.textContent = "✏️ 切換編輯模式";
+      link.href = location.pathname;
+    }
+
+    const save = () => { if (!isReadonly) localStorage.setItem(KEY, JSON.stringify(state)); };
     const openEditors = new Set();
 
     function openTab(name) {
@@ -754,7 +760,7 @@
         const saved = state.bookmarks.includes(key);
         const isCustomMap = Boolean(state.mapOverrides[key]);
         const mapUrl = getMapUrl(s, key);
-        const editorOpen = openEditors.has(key);
+        const editorOpen = !isReadonly && openEditors.has(key);
 
         return `
           <div class="stop">
@@ -763,7 +769,7 @@
             <div class="stop-card">
               <div class="stop-head">
                 <div class="stop-name">${s.name}</div>
-                <button class="bookmark ${saved ? "on" : ""}" data-k="${key}">${saved ? "★ 已存" : "☆"}</button>
+                <button class="bookmark edit-only ${saved ? "on" : ""}" data-k="${key}">${saved ? "★ 已存" : "☆"}</button>
               </div>
               <div class="tags">
                 ${s.transit ? `<span class="tag blue">🚇 ${s.transit}</span>` : ""}
@@ -773,9 +779,9 @@
               ${s.note ? `<div class="stop-note">💡 ${s.note}</div>` : ""}
               <div class="stop-links">
                 <a target="_blank" rel="noopener" href="${mapUrl}">📍 Google Maps</a>
-                <button class="edit-map-btn" data-edit="${key}">✏️ 改地圖</button>
+                <button class="edit-map-btn edit-only" data-edit="${key}">✏️ 改地圖</button>
               </div>
-              <div class="map-editor ${editorOpen ? "open" : ""}" data-editor="${key}">
+              <div class="map-editor edit-only ${editorOpen ? "open" : ""}" data-editor="${key}">
                 <input class="input" type="url" placeholder="貼上新的 Google Maps 連結..." value="${state.mapOverrides[key] || ""}" />
                 <div class="map-editor-actions">
                   <button class="btn primary" data-save-map="${key}">儲存</button>
@@ -787,33 +793,35 @@
         `;
       }).join("");
 
-      tl.querySelectorAll(".bookmark").forEach(b => b.addEventListener("click", () => {
-        const k = b.dataset.k;
-        state.bookmarks = state.bookmarks.includes(k) ? state.bookmarks.filter(x => x !== k) : [...state.bookmarks, k];
-        save(); renderDay();
-      }));
+      if (!isReadonly) {
+        tl.querySelectorAll(".bookmark").forEach(b => b.addEventListener("click", () => {
+          const k = b.dataset.k;
+          state.bookmarks = state.bookmarks.includes(k) ? state.bookmarks.filter(x => x !== k) : [...state.bookmarks, k];
+          save(); renderDay();
+        }));
 
-      tl.querySelectorAll(".edit-map-btn").forEach(b => b.addEventListener("click", () => {
-        const k = b.dataset.edit;
-        if (openEditors.has(k)) openEditors.delete(k); else openEditors.add(k);
-        renderDay();
-      }));
+        tl.querySelectorAll(".edit-map-btn").forEach(b => b.addEventListener("click", () => {
+          const k = b.dataset.edit;
+          if (openEditors.has(k)) openEditors.delete(k); else openEditors.add(k);
+          renderDay();
+        }));
 
-      tl.querySelectorAll("[data-save-map]").forEach(b => b.addEventListener("click", () => {
-        const k = b.dataset.saveMap;
-        const inp = tl.querySelector(`[data-editor="${k}"] input`);
-        const val = inp.value.trim();
-        if (val) state.mapOverrides[k] = val; else delete state.mapOverrides[k];
-        openEditors.delete(k);
-        save(); renderDay();
-      }));
+        tl.querySelectorAll("[data-save-map]").forEach(b => b.addEventListener("click", () => {
+          const k = b.dataset.saveMap;
+          const inp = tl.querySelector(`[data-editor="${k}"] input`);
+          const val = inp.value.trim();
+          if (val) state.mapOverrides[k] = val; else delete state.mapOverrides[k];
+          openEditors.delete(k);
+          save(); renderDay();
+        }));
 
-      tl.querySelectorAll("[data-clear-map]").forEach(b => b.addEventListener("click", () => {
-        const k = b.dataset.clearMap;
-        delete state.mapOverrides[k];
-        openEditors.delete(k);
-        save(); renderDay();
-      }));
+        tl.querySelectorAll("[data-clear-map]").forEach(b => b.addEventListener("click", () => {
+          const k = b.dataset.clearMap;
+          delete state.mapOverrides[k];
+          openEditors.delete(k);
+          save(); renderDay();
+        }));
+      }
     }
 
     function renderPrep() {
@@ -836,11 +844,13 @@
         }).join("")}
       `).join("");
 
-      document.querySelectorAll("#prepGroups .check-item").forEach(el => el.addEventListener("click", () => {
-        const id = el.dataset.id;
-        state.checks[id] = !state.checks[id];
-        save(); renderPrep();
-      }));
+      if (!isReadonly) {
+        document.querySelectorAll("#prepGroups .check-item").forEach(el => el.addEventListener("click", () => {
+          const id = el.dataset.id;
+          state.checks[id] = !state.checks[id];
+          save(); renderPrep();
+        }));
+      }
     }
 
     function renderCheckins() {
@@ -859,22 +869,27 @@
           </div>
         `;
       }).join("");
-      document.querySelectorAll("#ciList .check-item").forEach(el => el.addEventListener("click", () => {
-        const item = list[Number(el.dataset.i)];
-        item.done = !item.done;
-        save(); renderCheckins();
-      }));
+
+      if (!isReadonly) {
+        document.querySelectorAll("#ciList .check-item").forEach(el => el.addEventListener("click", () => {
+          const item = list[Number(el.dataset.i)];
+          item.done = !item.done;
+          save(); renderCheckins();
+        }));
+      }
     }
 
     document.getElementById("stopSearch").addEventListener("input", renderDay);
-    document.getElementById("addPrepBtn").addEventListener("click", () => {
+    document.getElementById("addPrepBtn")?.addEventListener("click", () => {
+      if (isReadonly) return;
       const inp = document.getElementById("customPrepInput");
       const v = inp.value.trim();
       if (!v) return;
       state.customPrep.push(v); inp.value = "";
       save(); renderPrep();
     });
-    document.getElementById("addCiBtn").addEventListener("click", () => {
+    document.getElementById("addCiBtn")?.addEventListener("click", () => {
+      if (isReadonly) return;
       const name = document.getElementById("ciName").value.trim();
       const note = document.getElementById("ciNote").value.trim();
       const area = document.getElementById("ciArea").value;
@@ -885,35 +900,6 @@
       save(); renderCheckins();
     });
     document.getElementById("ciFilter").addEventListener("change", renderCheckins);
-
-    const drawer = document.getElementById("drawer");
-    document.getElementById("drawerDays").innerHTML = DAYS.map((d, i) =>
-      `<button class="btn" data-i="${i}">${d.day} ${d.date}</button>`
-    ).join("");
-    document.getElementById("drawerDays").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-      state.dayIdx = Number(b.dataset.i);
-      save(); renderDay(); openTab("itinerary"); drawer.classList.remove("open");
-    }));
-    document.getElementById("menuBtn").addEventListener("click", () => drawer.classList.add("open"));
-    document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
-    drawer.addEventListener("click", e => { if (e.target === drawer) drawer.classList.remove("open"); });
-
-    document.getElementById("exportMapsBtn").addEventListener("click", async () => {
-      const json = JSON.stringify(state.mapOverrides, null, 2);
-      try { await navigator.clipboard.writeText(json); alert("已複製自訂地圖連結 JSON！"); }
-      catch { prompt("複製以下 JSON：", json); }
-    });
-
-    document.getElementById("shareBtn").addEventListener("click", async () => {
-      const d = DAYS[state.dayIdx];
-      const text = `【${d.day} ${d.date}】${d.title}｜住宿：${d.hotel}`;
-      try { await navigator.clipboard.writeText(text); alert("已複製當日行程摘要！"); } catch { alert(text); }
-    });
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!confirm("確定重設本機勾選、自訂地圖與收藏？")) return;
-      localStorage.removeItem(KEY); location.reload();
-    });
 
     const topBtn = document.getElementById("topBtn");
     window.addEventListener("scroll", () => topBtn.style.display = scrollY > 360 ? "block" : "none");
