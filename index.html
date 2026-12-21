@@ -1,537 +1,1032 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>大阪旅遊小本本</title>
-    <style>
-        :root{--bg:#f6f8fb;--card:#fff;--ink:#1d2433;--muted:#637083;--brand:#ef4f5f;--brand2:#3267d6;--line:#dfe6f1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}.hero{background:linear-gradient(135deg,#b91c1c,#1e3a8a);color:white;padding:42px 18px 30px}.hero-inner,main{max-width:980px;margin:auto}.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:14px}h1{font-size:clamp(30px,6vw,56px);line-height:1.15;margin:18px 0 12px}h2{font-size:26px;margin:34px 0 14px}h3{margin:0 0 8px}.quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.quick a,.maplinks a{background:white;color:var(--brand2);text-decoration:none;padding:9px 13px;border-radius:999px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.cards article,.flight,.hotel,.day,section>ul,.checklist{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 20px rgba(30,50,80,.06)}a{color:var(--brand2)}.flight-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.tag{display:inline-block;color:white;background:var(--brand);padding:4px 10px;border-radius:99px;font-size:14px}.route{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:14px}.route span{display:block;color:var(--muted)}.plane{text-align:center;font-size:26px;color:var(--brand2)}.plane small{display:block;font-size:12px;color:var(--muted)}.hotel-list{display:grid;gap:12px}.hotel{display:grid;grid-template-columns:90px 1fr;gap:4px 16px}.hotel .date{grid-row:1/5;font-weight:900;color:var(--brand);font-size:18px}.timeline{display:grid;gap:18px}.day{position:relative;overflow:hidden}.day:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(var(--brand),var(--brand2))}.day-head{display:flex;gap:10px;align-items:center;color:var(--muted)}.day-head span{background:#eef3ff;color:var(--brand2);padding:3px 9px;border-radius:99px;font-weight:800}.route-line{font-weight:700}.meals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:12px 0}.meals span{background:#f7f9fd;border-radius:14px;padding:10px}.meals b{display:block;color:var(--brand)}.maplinks{display:flex;gap:8px;flex-wrap:wrap}.maplinks a{background:#eef3ff;font-size:14px}.tips{padding-left:36px}.tips li{margin:10px 0} .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.checklist label{background:#f7f9fd;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;cursor:pointer}#top{position:fixed;right:18px;bottom:18px;border:0;border-radius:50%;width:48px;height:48px;background:var(--ink);color:white;font-size:22px;box-shadow:0 8px 18px rgba(0,0,0,.2);display:none}.new-year-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.new-year-plan div{background:#fff5f5;border:1px solid #fed7d7;border-radius:14px;padding:10px}.new-year-plan b {display:block;color:var(--brand)}.new-year-plan span{display:block;color:var(--muted);font-size:14px}.mini-note{background:#eef8ff;border:1px solid #cfe9ff;border-radius:14px;padding:12px}.section-kicker{display:inline-block;color:var(--brand2);font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px}.section-desc{color:var(--muted);margin-top:-6px}.countdown-card{margin:18px 0;background:linear-gradient(135deg,#2d0c10,#1a2e5a);color:#fff;border-radius:24px;padding:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;box-shadow:0 12px 26px rgba(30,50,80,.16)}.countdown-card h2{margin:6px 0 4px;color:#fff}.countdown-card p{margin:0;color:rgba(255,255,255,.82)}.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px} .countdown-grid div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:12px;text-align:center}.countdown-grid b{display:block;font-size:clamp(24px,5vw,42px);line-height:1}.countdown-grid span{font-size:14px;color:rgba(255,255,255,.82)}.weather-grid,.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.weather-card,.food-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 20px rgba(30,50,80,.06)}.weather-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.weather-top h3{margin:0}.weather-top span,.food-card span{color:var(--brand2);font-size:13px;font-weight:900;background:#eef3ff;border-radius:999px;padding:4px 9px;white-space:nowrap}.weather-main{display:flex;align-items:flex-end;gap:12px;margin:14px 0 6px}.weather-temp{font-size:40px;line-height:1;color:var(--brand)}.weather-code{font-weight:800;color:var(--ink)}.weather-detail{color:var(--muted);margin:0}.food-card h3{margin:10px 0 6px}.food-card p{color:var(--muted);margin:0 0 12px}.food-card a{display:inline-block;background:#eef3ff;color:var(--brand2);text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:800}@media(max-width:640px){.hero{padding-top:28px}.hotel{grid-template-columns:1fr}.hotel .date{grid-row:auto}.route{grid-template-columns:1fr}.plane{transform:rotate(90deg)}main{padding:0 12px 42px}.cards{margin-top:12px}.countdown-card{grid-template-columns:1fr}.countdown-grid{grid-template-columns:repeat(4,1fr);gap:6px}.countdown-grid div{padding:10px 6px}.weather-temp{font-size:34px}}
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大阪旅遊小本本｜2026 年末之旅</title>
+  <style>
+    :root {
+      --bg: #f4f3ee;
+      --paper: #fffdf8;
+      --ink: #141414;
+      --muted: #52525b;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --yellow: #fde047;
+      --yellow-soft: #fef9c3;
+      --mint: #bbf7d0;
+      --peach: #fed7aa;
+      --rose: #fecdd3;
+      --border: 2.5px solid #141414;
+      --shadow: 4px 4px 0 #141414;
+      --shadow-sm: 2.5px 2.5px 0 #141414;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 16px 10px 76px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      background-image: radial-gradient(#c7c5be 1px, transparent 1px);
+      background-size: 16px 16px;
+      line-height: 1.55;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: var(--border);
+      border-radius: 24px;
+      box-shadow: 8px 8px 0 #141414;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 16px 16px 12px;
+      background: #fff;
+      border-bottom: var(--border);
+    }
+
+    .trip-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .trip-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-circle, .btn-menu, .btn, .tab, .date-node {
+      border: var(--border);
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: var(--shadow-sm);
+      font-size: 16px;
+    }
+
+    .btn-menu {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      font-size: 13px;
+    }
+
+    .btn-circle:active, .btn-menu:active, .btn:active, .tab:active, .date-node:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #141414;
+    }
+
+    /* Quick Sub-pills */
+    .quick-pills {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      background: #fafaf9;
+      border-bottom: var(--border);
+      scrollbar-width: none;
+    }
+    .quick-pills::-webkit-scrollbar { display: none; }
+
+    .pill-chip {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-bottom: var(--border);
+    }
+
+    .tab {
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tab.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .panel { display: none; padding: 14px; }
+    .panel.active { display: block; }
+
+    /* Countdown */
+    .countdown {
+      border: var(--border);
+      border-radius: var(--radius);
+      background: var(--blue);
+      color: #fff;
+      box-shadow: var(--shadow);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .countdown small { display: block; opacity: 0.9; font-weight: 700; }
+    .countdown strong { font-size: 15px; font-weight: 900; }
+
+    .cd-boxes {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cd-box {
+      min-width: 48px;
+      padding: 5px 6px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .cd-box b { display: block; font-size: 15px; line-height: 1.1; }
+    .cd-box span { font-size: 10px; font-weight: 800; }
+
+    /* Date Stepper (Video style) */
+    .date-stepper {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+    .date-stepper::-webkit-scrollbar { display: none; }
+
+    .date-stepper::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 23px;
+      height: 2.5px;
+      background: var(--ink);
+      z-index: 0;
+    }
+
+    .date-node {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 54px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: none;
+    }
+
+    .date-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: var(--border);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .date-node.active .date-circle {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .date-week { font-size: 11px; font-weight: 800; color: var(--muted); }
+
+    /* Day Banner */
+    .day-banner {
+      border: var(--border);
+      border-radius: var(--radius);
+      background: var(--yellow-soft);
+      box-shadow: var(--shadow);
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .day-emoji {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      border: var(--border);
+      background: var(--blue-soft);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      flex-shrink: 0;
+    }
+
+    .day-kicker { font-size: 12px; font-weight: 900; color: var(--blue); }
+    .day-title { font-size: 15px; font-weight: 900; margin: 2px 0; }
+    .day-sub { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .input, .select {
+      width: 100%;
+      border: var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .count-badge {
+      flex-shrink: 0;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 64px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 52px;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      background: var(--ink);
+      border-radius: 99px;
+    }
+
+    .stop { position: relative; margin-bottom: 14px; }
+    .stop-time {
+      position: absolute;
+      left: -64px;
+      top: 11px;
+      width: 46px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .stop-dot {
+      position: absolute;
+      left: -17px;
+      top: 15px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: var(--yellow);
+    }
+
+    .stop-card {
+      border: var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      padding: 12px 13px;
+    }
+
+    .stop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .stop-name { font-size: 14.5px; font-weight: 900; }
+
+    .bookmark {
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      background: #fff;
+      padding: 3px 7px;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .bookmark.on { background: var(--mint); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag {
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bg);
+    }
+    .tag.blue { background: var(--blue-soft); }
+    .tag.peach { background: var(--peach); }
+    .tag.yellow { background: var(--yellow-soft); }
+
+    .stop-note {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .stop-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .stop-links a {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* Cards & Weather & Hotels */
+    .card {
+      border: var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 900; }
+    .card p { margin: 4px 0; font-size: 13px; color: var(--muted); }
+
+    .flight-route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .w-card {
+      border: var(--border);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      padding: 11px;
+    }
+    .w-temp { font-size: 24px; font-weight: 900; color: var(--blue); }
+    .w-meta { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+    /* Checklist */
+    .progress-box {
+      border: var(--border);
+      border-radius: 999px;
+      height: 18px;
+      background: #fff;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--mint);
+      border-right: var(--border);
+      transition: width 0.25s ease;
+    }
+
+    .group-title {
+      margin: 14px 0 7px;
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      display: inline-block;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--yellow-soft);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .check-item.done {
+      background: #f4f4f5;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .btn {
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      background: var(--yellow);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn.primary { background: var(--blue); color: #fff; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Drawer / Menu Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 540px;
+      background: var(--paper);
+      border-top: var(--border);
+      border-left: var(--border);
+      border-right: var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    #topBtn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: var(--border);
+      background: var(--yellow);
+      box-shadow: var(--shadow-sm);
+      font-weight: 900;
+      display: none;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      border-top: var(--border);
+      background: #fff;
+    }
+  </style>
 </head>
 <body>
-
-    <header class="hero">
-        <div class="hero-inner">
-            <span class="pill">9天8夜</span>
-            <h1>2026年末旅遊（⛩️大阪、👘京都、🦌奈良）</h1>
-            <div class="quick">
-                <a href="#Transport">🚆交通 Transport</a>
-                <a href="#itinerary">📅 行程 Plan</a>
-                <a href="#weather">🌤️ 天氣 Weather</a>
-                <a href="#hotels">🏨 住宿 Hotel</a>
-                <a href="#checklist-sec">🧳 物品 checklist</a>
-            </div>
-        </div>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1 class="trip-title">大阪旅遊小本本</h1>
+        <div class="trip-sub">2026.12.26 – 2027.01.03｜9天8夜・大阪/京都/奈良</div>
+      </div>
+      <div class="top-actions">
+        <button class="btn-circle" id="shareBtn" title="複製當日摘要">↗</button>
+        <button class="btn-menu" id="menuBtn">≡ 目錄</button>
+      </div>
     </header>
 
-    <main>
-        <div class="countdown-card">
-            <div>
-                <h2>距離起飛🛫還有</h2>
-                <p>2026/12/26 09:00 ｜ 桃園機場第一航廈</p>
-            </div>
-            <div class="countdown-grid">
-                <div><b id="cd-days">--</b><span>天</span></div>
-                <div><b id="cd-hours">--</b><span>時</span></div>
-                <div><b id="cd-mins">--</b><span>分</span></div>
-                <div><b id="cd-secs">--</b><span>秒</span></div>
-            </div>
+    <div class="quick-pills">
+      <a class="pill-chip" href="#flightsCard" onclick="openTab('stay')">✈️ SL396/SL397</a>
+      <a class="pill-chip" href="#weatherBox" onclick="openTab('stay')">🌤️ 即時天氣</a>
+      <a class="pill-chip" href="#hotelsBox" onclick="openTab('stay')">🏨 已訂住宿</a>
+      <a class="pill-chip" href="#checklist-sec" onclick="openTab('prep')">🧳 行李清單</a>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="itinerary"><span>🗓️</span>每日行程</button>
+      <button class="tab" data-tab="stay"><span>🏨</span>航班住宿</button>
+      <button class="tab" data-tab="prep"><span>🧳</span>行前準備</button>
+      <button class="tab" data-tab="checkin"><span>📍</span>打卡地點</button>
+    </nav>
+
+    <!-- 每日行程 -->
+    <section id="panel-itinerary" class="panel active">
+      <div class="countdown">
+        <div>
+          <small>桃園機場 T1・SL396</small>
+          <strong>距離起飛 2026/12/26 09:00</strong>
         </div>
+        <div class="cd-boxes">
+          <div class="cd-box"><b id="cd-d">--</b><span>天</span></div>
+          <div class="cd-box"><b id="cd-h">--</b><span>時</span></div>
+          <div class="cd-box"><b id="cd-m">--</b><span>分</span></div>
+          <div class="cd-box"><b id="cd-s">--</b><span>秒</span></div>
+        </div>
+      </div>
 
-        <section id="Transport" style="margin-bottom:42px;">
-            <span class="section-kicker">Transport & Flights</span>
-            <h2>航班與機場交通</h2>
-            
-            <div class="flight-wrap" style="margin-bottom: 24px;">
-                <div class="flight">
-                    <span class="tag">去程 SL396</span>
-                    <div class="route">
-                        <div><b>桃園機場 T1</b><span>2026/12/26 (六) 09:00</span></div>
-                        <div class="plane">✈️<small>02h 20m</small></div>
-                        <div><b>關西機場 T1</b><span>2026/12/26 (六) 12:20</span></div>
-                    </div>
-                </div>
-                <div class="flight">
-                    <span class="tag" style="background:var(--brand2)">回程 SL397</span>
-                    <div class="route">
-                        <div><b>關西機場 T1</b><span>2027/01/03 (日) 13:40</span></div>
-                        <div class="plane" style="color:var(--brand)">✈️<small>03h 00m</small></div>
-                        <div><b>桃園機場 T1</b><span>2027/01/03 (日) 15:40</span></div>
-                    </div>
-                </div>
+      <div class="date-stepper" id="dateStepper"></div>
+      <div class="day-banner" id="dayBanner"></div>
+
+      <div class="filter-bar">
+        <input class="input" id="stopSearch" placeholder="搜尋當日景點、餐廳或交通..." />
+        <span class="count-badge" id="stopCount">0 站</span>
+      </div>
+
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- 航班住宿與天氣 -->
+    <section id="panel-stay" class="panel">
+      <div class="card" id="flightsCard">
+        <h3>✈️ 航班明細</h3>
+        <div class="flight-route">
+          <div><b>桃園 T1</b><br><small>12/26 09:00</small></div>
+          <div><b>SL396</b><br><small>02h20m</small></div>
+          <div><b>關西 T1</b><br><small>12/26 12:20</small></div>
+        </div>
+        <hr style="border:0;border-top:1.5px dashed #d4d4d8;margin:10px 0;">
+        <div class="flight-route">
+          <div><b>關西 T1</b><br><small>01/03 13:40</small></div>
+          <div><b>SL397</b><br><small>03h00m</small></div>
+          <div><b>桃園 T1</b><br><small>01/03 15:40</small></div>
+        </div>
+        <p style="margin-top:10px;">• <b>南海電鐵 Rapi:t / 特急</b>：往難波/心齋橋最快（約 38 分鐘）。<br>• <b>JR 關空快速 / Haruka</b>：直奔天王寺、梅田或京都。</p>
+      </div>
+
+      <div id="weatherBox">
+        <div class="weather-grid">
+          <div class="w-card" data-lat="34.666" data-lon="135.502">
+            <b>大阪 (難波/心齋橋)</b>
+            <div class="w-temp">--°C</div>
+            <div class="w-meta"><span class="w-code">載入中</span>・雨 <span class="w-rain">--%</span>・風 <span class="w-wind">--</span></div>
+          </div>
+          <div class="w-card" data-lat="35.011" data-lon="135.768">
+            <b>京都 / 嵐山</b>
+            <div class="w-temp">--°C</div>
+            <div class="w-meta"><span class="w-code">載入中</span>・雨 <span class="w-rain">--%</span>・風 <span class="w-wind">--</span></div>
+          </div>
+          <div class="w-card" data-lat="34.665" data-lon="135.432">
+            <b>日本環球影城 (USJ)</b>
+            <div class="w-temp">--°C</div>
+            <div class="w-meta"><span class="w-code">載入中</span>・雨 <span class="w-rain">--%</span>・風 <span class="w-wind">--</span></div>
+          </div>
+          <div class="w-card" data-lat="34.685" data-lon="135.832">
+            <b>奈良公園 / 東大寺</b>
+            <div class="w-temp">--°C</div>
+            <div class="w-meta"><span class="w-code">載入中</span>・雨 <span class="w-rain">--%</span>・風 <span class="w-wind">--</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hotelsBox">
+        <div class="card">
+          <h3>🏨 Fuji Hotel Kyoto Gojo（2026/12/26–12/27）</h3>
+          <p>📍 Kyoto, Shimogyo Ward, Kagiyacho, 330番地</p>
+          <p>📞 +81-753665865 ｜ <b style="color:#059669;">入住 1 晚</b></p>
+          <div class="stop-links"><a target="_blank" href="https://maps.app.goo.gl/zyT1W3N9eSv3mGMy8">📍 Google Maps</a></div>
+        </div>
+        <div class="card">
+          <h3>🏠 西九條包棟/公寓式住宅（2026/12/27–12/29）</h3>
+          <p>📍 1-chōme-9-4 Nishikujō, 此花區, 大阪市</p>
+          <p>📞 Airbnb ｜ <b style="color:#059669;">入住 2 晚（近 USJ，可洗衣服）</b></p>
+          <div class="stop-links"><a target="_blank" href="https://maps.app.goo.gl/4PYoxR5BxonHSz3A8">📍 Google Maps</a></div>
+        </div>
+        <div class="card">
+          <h3>🏢 難波南JUNCTION（2026/12/29–2027/01/03）</h3>
+          <p>📍 2-chōme-9-9 Ebisuhonmachi, 浪速區, 大阪市</p>
+          <p>📞 +81-8032299588 ｜ <b style="color:#059669;">入住 5 晚（2張雙人床，可洗衣服）</b></p>
+          <div class="stop-links"><a target="_blank" href="https://maps.app.goo.gl/BjtbseUjruJs1JjP6">📍 Google Maps</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 行前準備 -->
+    <section id="panel-prep" class="panel">
+      <div class="card" id="checklist-sec">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;">🧳 行李準備進度</h3>
+          <strong id="prepStat">0 / 0</strong>
+        </div>
+        <div class="progress-box"><div class="progress-fill" id="prepBar"></div></div>
+        <div class="row-2">
+          <input class="input" id="customPrepInput" placeholder="新增自訂攜帶物品..." />
+          <button class="btn primary" id="addPrepBtn">+ 新增</button>
+        </div>
+      </div>
+      <div id="prepGroups"></div>
+    </section>
+
+    <!-- 打卡地點 -->
+    <section id="panel-checkin" class="panel">
+      <div class="card">
+        <h3>📍 新增打卡地點</h3>
+        <input class="input" id="ciName" placeholder="例如：哈密瓜雪糕 / 勝尾寺達摩" style="margin-bottom:8px;" />
+        <div class="row-2" style="grid-template-columns:1fr 110px;">
+          <input class="input" id="ciNote" placeholder="備註（選填）" />
+          <select class="select" id="ciArea">
+            <option value="大阪">大阪</option>
+            <option value="京都">京都</option>
+            <option value="奈良">奈良</option>
+          </select>
+        </div>
+        <button class="btn primary" id="addCiBtn" style="width:100%;margin-top:8px;">+ 新增打卡地點</button>
+      </div>
+      <div class="filter-bar">
+        <strong style="font-size:13px;">打卡清單</strong>
+        <select class="select" id="ciFilter" style="width:auto;margin-left:auto;">
+          <option value="全部">全部</option>
+          <option value="大阪">大阪</option>
+          <option value="京都">京都</option>
+          <option value="奈良">奈良</option>
+        </select>
+      </div>
+      <div id="ciList"></div>
+    </section>
+
+    <footer>© 2026–2027 大阪跨年小本本 🚀 祝旅途愉快！</footer>
+  </div>
+
+  <!-- 目錄抽屜 -->
+  <div class="drawer-backdrop" id="drawer">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>快速跳轉天數</strong>
+        <button class="btn" id="closeDrawer">關閉</button>
+      </div>
+      <div class="drawer-grid" id="drawerDays"></div>
+      <button class="btn" id="resetAllBtn" style="width:100%;margin-top:12px;background:var(--rose);">重設本機勾選與收藏</button>
+    </div>
+  </div>
+
+  <button id="topBtn">▲</button>
+
+  <script>
+    const DAYS = [
+      { day: "Day 01", date: "12/26", week: "週六", icon: "⛩️", title: "關西機場 → 勝尾寺/京都 → 祇園鰻川藤", hotel: "Fuji Hotel Kyoto Gojo",
+        stops: [
+          { time: "12:20", name: "關西國際機場 T1", meal: "午餐自理", transit: "JR / 南海 / 巴士", note: "前晚先買超商早餐；飛機不提供免費餐食。" },
+          { time: "14:30", name: "勝尾寺 / 京都車站", transit: "箕面萱野站轉阪急巴士特急30", note: "阪急巴士去程末班約 15:00、下山約 17:05。" },
+          { time: "18:00", name: "祇園 鰻 川藤", meal: "晚餐（暫定未預約）", note: "抵達日本首頓晚餐，留意營業時間。" }
+        ]
+      },
+      { day: "Day 02", date: "12/27", week: "週日", icon: "🚂", title: "嵐山小火車 → 保津川遊船 → 道頓堀", hotel: "1-chōme-9-4 Nishikujō (大阪西九條)",
+        stops: [
+          { time: "09:15", name: "京都車站八條口觀光巴士停車場", transit: "觀光巴士集合", note: "09:30 上車（建議提前 15 分鐘到）。" },
+          { time: "11:00", name: "嵯峨野嵐山小火車", transit: "嵯峨嵐山 → 龜岡", note: "欣賞保津川溪谷冬日景致。" },
+          { time: "12:00", name: "保津川漂流遊船", note: "航程約 1.5–2 小時，河面風大請防風保暖。" },
+          { time: "14:00", name: "嵐山竹林小徑", meal: "午餐自理", note: "下午自由活動漫步。" },
+          { time: "19:30", name: "蟹道樂 道頓堀東店", meal: "晚餐自理", note: "解散下車後前往西九條住宿點。" }
+        ]
+      },
+      { day: "Day 03", date: "12/28", week: "週一", icon: "🎢", title: "全日暢玩日本環球影城 (USJ)", hotel: "1-chōme-9-4 Nishikujō (大阪西九條)",
+        stops: [
+          { time: "06:30", name: "西九條出發 → 日本環球影城", transit: "JR 夢咲線（約 5 分鐘）", meal: "超商早餐", note: "預計暢玩 07:10–19:30，穿好走的鞋。" }
+        ]
+      },
+      { day: "Day 04", date: "12/29", week: "週二", icon: "🎎", title: "木津/黑門市場 → 勝尾寺 → Harukas 300", hotel: "Junction Namba South Hotel Apartment",
+        stops: [
+          { time: "08:00", name: "木津批發市場 → 黑門市場", meal: "市場小吃", note: "順路吃哈密瓜雪糕。" },
+          { time: "12:00", name: "New Babe 炸豬排難波店", meal: "午餐", note: "厚切炸豬排。" },
+          { time: "13:45", name: "勝尾寺", transit: "御堂筋線＋阪急巴士", note: "留意 15:45 左右下山班次。" },
+          { time: "16:29", name: "Harukas 300 展望台", note: "59 樓全景落地玻璃洗手間必拍。" },
+          { time: "17:48", name: "Dekasan 三明治 → 御好燒酒場O 難波店", meal: "晚餐", note: "露天神社可順路祈求良緣。" }
+        ]
+      },
+      { day: "Day 05", date: "12/30", week: "週三", icon: "🦌", title: "奈良古都小鹿與世界遺產 → 東向商店街", hotel: "Junction Namba South Hotel Apartment",
+        stops: [
+          { time: "09:47", name: "中谷堂 → 興福寺 → 冰室神社", note: "看高速搗麻糬秀。" },
+          { time: "12:00", name: "奈良公園 → 東大寺", meal: "午餐自理", note: "小心鹿仙貝與隨身紙張。" },
+          { time: "14:00", name: "水谷茶屋 → 春日大社 → 若草山", note: "傍晚山上氣溫低，注意保暖。" },
+          { time: "17:39", name: "東向商店街 → 奈良市觀光旅遊中心", meal: "晚餐自理", note: "20:13 返回難波。" }
+        ]
+      },
+      { day: "Day 06", date: "12/31", week: "週四", icon: "🎆", title: "心齋橋購物 → 道頓堀遊船 → 四天王寺跨年", hotel: "Junction Namba South Hotel Apartment",
+        stops: [
+          { time: "11:00", name: "Nishiya 烏龍麵（已預約）", meal: "午餐", note: "隨後順遊 MooKEN、#C-pla、Melt Chocolate、HISEKI。" },
+          { time: "15:25", name: "難波八阪神社 → 心齋橋筋商店街", note: "跨年夜部分店舖提早打烊。" },
+          { time: "18:41", name: "道頓堀水上觀光船（未預約）", note: "17:37 先吃 KUKURU 章魚燒。" },
+          { time: "22:22", name: "千房 千日前本店 → 四天王寺", meal: "晚餐（暫定）", note: "23:34 跨年參拜。" }
+        ]
+      },
+      { day: "Day 07", date: "01/01", week: "週五", icon: "🧧", title: "元旦京都初詣：伏見稻荷 → 清水寺", hotel: "Junction Namba South Hotel Apartment",
+        stops: [
+          { time: "09:00", name: "伏見稻荷大社 千本鳥居", note: "元旦人潮極多，預留交通管制時間。" },
+          { time: "12:00", name: "Niku No Odakichi Fushimiinari", meal: "午餐", note: "順遊 Inariya。" },
+          { time: "14:12", name: "Marumochiya → 清水寺", note: "15:24 參拜。" },
+          { time: "16:35", name: "一寸法師 / Shokudo Days（未預約）", meal: "晚餐", note: "18:48 返回難波。" }
+        ]
+      },
+      { day: "Day 08", date: "01/02", week: "週六", icon: "🏯", title: "通天閣・大阪城天守閣 → 梅田茶屋町 → 藍天大廈", hotel: "Junction Namba South Hotel Apartment",
+        stops: [
+          { time: "08:30", name: "通天閣 → 大阪城 天守閣", note: "1/2 新年恢復開館。" },
+          { time: "11:00", name: "grenier Umeda → OSA COFFEE", meal: "午餐/咖啡", note: "下午扭蛋之森、#C-pla、露天神社。" },
+          { time: "17:30", name: "心齋橋宮田麵兒-大阪沾麵（未預約）", meal: "晚餐", note: "19:00 梅田藍天大廈夜景。" }
+        ]
+      },
+      { day: "Day 09", date: "01/03", week: "週日", icon: "🛫", title: "難波市區 → 關西國際機場 ✈ 桃園機場", hotel: "溫暖的家",
+        stops: [
+          { time: "08:00", name: "難波南JUNCTION 退房", meal: "早餐自理", note: "收假高峰，建議提早出發。" },
+          { time: "13:30", name: "關西國際機場 T1", meal: "免稅店自理", note: "SL397 13:40 起飛，機上無附餐。" }
+        ]
+      }
+    ];
+
+    const PREP_GROUPS = [
+      { group: "📄 重要文件", items: ["護照", "身分證 / 居留證", "交通卡", "日幣現金", "外幣卡", "機票", "飯店憑證", "VisitJapan Visa", "門擋", "鑰匙🔑"] },
+      { group: "🔌 3C 產品", items: ["轉接插頭", "行充", "充電器 + 線", "DJI Pocket 3 + 充電線", "吹風機 + 頭"] },
+      { group: "👕 個人衣物", items: ["衣服", "褲子", "防寒/防風外套", "毛帽", "圍巾（非必需）", "內衣褲", "襪子", "內搭 / 打底", "折疊傘", "常備藥(腸胃、感冒藥)", "口罩"] },
+      { group: "🧴 盥洗、保養用品", items: ["保養品", "化妝品(非必需)", "防曬", "衛生棉(非必需)", "牙刷、牙膏", "面紙、濕紙巾", "隱眼+沖洗液", "眼鏡", "太陽眼鏡🕶️"] }
+    ];
+
+    const KEY = "osaka_handbook_neo_v1";
+    const state = Object.assign({
+      dayIdx: 0,
+      bookmarks: [],
+      checks: {},
+      customPrep: [],
+      checkins: [
+        { name: "勝尾寺不倒翁達摩", area: "大阪", note: "求新年大吉", done: false },
+        { name: "哈密瓜雪糕", area: "大阪", note: "黑門市場", done: false },
+        { name: "伏見稻荷千本鳥居", area: "京都", note: "元旦初詣", done: false }
+      ]
+    }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+    function openTab(name) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+    }
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => openTab(t.dataset.tab)));
+
+    function renderDay() {
+      const stepper = document.getElementById("dateStepper");
+      stepper.innerHTML = DAYS.map((d, i) => `
+        <button class="date-node ${i === state.dayIdx ? "active" : ""}" data-i="${i}">
+          <span class="date-circle">${d.date}</span>
+          <span class="date-week">${d.week}</span>
+        </button>
+      `).join("");
+      stepper.querySelectorAll(".date-node").forEach(b => b.addEventListener("click", () => {
+        state.dayIdx = Number(b.dataset.i);
+        save(); renderDay();
+      }));
+
+      const d = DAYS[state.dayIdx];
+      document.getElementById("dayBanner").innerHTML = `
+        <div class="day-emoji">${d.icon}</div>
+        <div>
+          <div class="day-kicker">${d.day}・${d.date}（${d.week}）</div>
+          <div class="day-title">${d.title}</div>
+          <div class="day-sub">🏨 ${d.hotel}</div>
+        </div>
+      `;
+
+      const q = document.getElementById("stopSearch").value.trim().toLowerCase();
+      const filtered = d.stops.filter(s => !q || `${s.name} ${s.note || ""} ${s.transit || ""} ${s.meal || ""}`.toLowerCase().includes(q));
+      document.getElementById("stopCount").textContent = `${filtered.length} 站`;
+
+      const tl = document.getElementById("timeline");
+      tl.innerHTML = filtered.map((s, idx) => {
+        const key = `${state.dayIdx}-${idx}`;
+        const saved = state.bookmarks.includes(key);
+        const mapQ = encodeURIComponent(s.name.split("→")[0].replace("（已預約）","").replace("（未預約）","").trim());
+        return `
+          <div class="stop">
+            <div class="stop-time">${s.time}</div>
+            <div class="stop-dot"></div>
+            <div class="stop-card">
+              <div class="stop-head">
+                <div class="stop-name">${s.name}</div>
+                <button class="bookmark ${saved ? "on" : ""}" data-k="${key}">${saved ? "★ 已存" : "☆"}</button>
+              </div>
+              <div class="tags">
+                ${s.transit ? `<span class="tag blue">🚇 ${s.transit}</span>` : ""}
+                ${s.meal ? `<span class="tag peach">🍽️ ${s.meal}</span>` : ""}
+              </div>
+              ${s.note ? `<div class="stop-note">💡 ${s.note}</div>` : ""}
+              <div class="stop-links"><a target="_blank" href="https://maps.google.com/?q=${mapQ}">📍 Google Maps</a></div>
             </div>
+          </div>
+        `;
+      }).join("");
 
-            <div class="food-grid">
-                <article class="food-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                        <span style="background: var(--brand); color: white;">機場交通</span>
-                        <small style="color: var(--brand2); font-weight: bold;">KIX ➡️ 市區</small>
-                    </div>
-                    <h3>關西機場往返市區</h3>
-                    <p style="font-size: 14px; color: var(--muted); margin: 0 0 8px 0;">
-                        • <b>南海電鐵 Rapi:t / 特急</b>：去難波、心齋橋、難波南住宿最快最方便（約38分鐘）。<br>
-                        • <b>JR 關空快速 / Haruka</b>：若直奔天王寺、梅田或京都可搭乘。
-                    </p>
-                </article>
-            </div>
-        </section>
+      tl.querySelectorAll(".bookmark").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.k;
+        state.bookmarks = state.bookmarks.includes(k) ? state.bookmarks.filter(x => x !== k) : [...state.bookmarks, k];
+        save(); renderDay();
+      }));
+    }
 
-        <section id="itinerary" style="margin-bottom:34px;">
-            <span class="section-kicker">Itinerary</span>
-            <h2>每日詳細行程</h2>
-            <div class="timeline">
+    function renderPrep() {
+      const all = [
+        ...PREP_GROUPS.flatMap(g => g.items.map(text => ({ group: g.group, text, id: `p:${g.group}:${text}` }))),
+        ...state.customPrep.map(text => ({ group: "➕ 自訂項目", text, id: `c:${text}` }))
+      ];
+      const done = all.filter(x => !!state.checks[x.id]).length;
+      document.getElementById("prepStat").textContent = `${done} / ${all.length}`;
+      document.getElementById("prepBar").style.width = `${all.length ? (done / all.length) * 100 : 0}%`;
 
-                <article class="day">
-                    <div class="day-head"><span>Day 01</span> 12/26 (Sat)</div>
-                    <h3 class="route-line">行程：桃園機場 ✈ 關西機場 → 大阪勝尾寺初探 / 直接去京都</h3>
-                    <p>詳細內容：下午抵達關西機場後辦理入境，直奔大阪北部著名的<b>勝尾寺</b>，去祈求新年大吉大利、求一尊不倒翁達摩。晚上回京都吃熱騰騰的晚餐。</p>
-                    
-                    <div style="background: #f1f5f9; border-left: 4px solid var(--brand2); padding: 10px 14px; border-radius: 4px 12px 12px 4px; font-size: 14px; margin: 12px 0;">
-                        🚄 <b>交通路線：</b>
-                        關西機場站 ➡️ <span style="color:var(--brand2); font-weight:bold;">箕面萱野站</span>（搭乘 JR 或地鐵御堂筋線）
-                        <br>
-                        🚌 <b>轉乘工具：</b>
-                        從 <span style="color:var(--brand2); font-weight:bold;">箕面萱野站</span> ➡️ <span style="color:var(--brand); font-weight:bold;">勝尾寺</span>（於一樓8號乘車處轉乘阪急巴士特急 30 系統或計程車直達山上）
-                    </div>
-                    <div class="mini-note">
-                        <b>注意事項💡 1：</b>前一天晚上先買早餐，飛機不提供免費餐食！
-                        <br>
-                        <b>注意事項💡 2：</b>阪急巴士（特急30系統）：去程末班車約 15:00，回程下山末班車約 17:05.
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>超商</span>
-                        <span><b>午餐</b>關西機場</span>
-                        <span><b>晚餐</b>（暫定，沒有預約）祇園 鰻 川藤</span>
-                    </div>
-                    <p><b>住宿：</b>Fuji Hotel Kyoto Gojo</p>
-                    <div class="maplinks">
-                        <a href="https://maps.google.com/?q=Kansai+International+Airport" target="_blank">📍 關西機場</a>
-                        <a href="https://maps.google.com/?q=Katsuo-ji+Temple" target="_blank">📍 勝尾寺</a>
-                        <a href="https://maps.google.com/?q=Kyoto+Station" target="_blank">📍 京都車站</a>
-                        <a href="https://maps.google.com/?q=Gion+Unagi+Kawato" target="_blank">📍 祇園 鰻 川藤</a>
-                    </div>
-                </article>
+      const grouped = {};
+      all.forEach(x => (grouped[x.group] = grouped[x.group] || []).push(x));
 
-                <article class="day">
-                    <div class="day-head"><span>Day 02</span> 12/27 (Sun)</div>
-                    <h3 class="route-line">行程：嵐山小火車 ➡️ 保津川漂流遊船 ➡️ 嵐山竹林小徑 ➡️ 大阪道頓堀</h3>
-                    <p>詳細內容：早上 09:15 到京都車站八條口觀光巴士停車場集合出發。11:00-11:30 搭乘<b>嵯峨野嵐山小火車</b>(嵯峨嵐山→亀岡)，欣賞保津川溪谷冬日景致；12:00-14:00 接著體驗刺激又秀麗的<b>保津川漂流遊船</b>返回嵐山碼頭。下午14:00-16:30 自由活動，起漫步於<b>嵐山</b>街區與夢幻的<b>嵐山竹林小徑</b>並吃午餐。傍晚16:30-19:30搭車返回大阪，19:30 於<b>蟹道樂 道頓堀東店</b>下車，隨後前往西九條住宿點辦理入住。</p>
-                    <div class="mini-note">
-                        <b>注意事項💡 1：</b>保津川遊船航程約 1.5 至 2 小時，冬季河面風大，務必做好防風保暖措施。
-                        <br>
-                        <b>注意事項💡 2：</b>上車：09:30（建議15分鐘前到） 京都車站八條口觀光巴士停車場；解散下車：19:30 大阪蟹道樂道頓堀東店。
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>超商 / 飯店周邊</span>
-                        <span><b>午餐</b>嵐山街區自理</span>
-                        <span><b>晚餐</b>道頓堀周邊 / 西九條站周邊</span>
-                    </div>
-                    <p><b>住宿：</b>1-chōme-9-4 Nishikujō (大阪西九條)</p>
-                    <div class="maplinks">
-                        <a href="https://maps.app.goo.gl/Y8n229YTAPb88sww7" target="_blank">📍 京都車站八條口觀光巴士停車場</a>
-                        <a href="https://maps.google.com/?q=Hozugawa+River+Cruise" target="_blank">📍 保津川遊船</a>
-                        <a href="https://maps.google.com/?q=Sagano+Romantic+Train" target="_blank">📍 嵯峨野小火車</a>
-                        <a href="https://maps.google.com/?q=Arashiyama+Bamboo+Forest" target="_blank">📍 嵐山竹林小徑</a>
-                        <a href="https://maps.google.com/?q=Kani+Doraku+Dotonbori+Higashi" target="_blank">📍 蟹道樂 道頓堀東店</a>
-                        <div class="maplinks">
+      document.getElementById("prepGroups").innerHTML = Object.entries(grouped).map(([g, items]) => `
+        <div class="group-title">${g}</div>
+        ${items.map(it => {
+          const isDone = !!state.checks[it.id];
+          return `<div class="check-item ${isDone ? "done" : ""}" data-id="${it.id}"><span>${isDone ? "☑️" : "⬜"}</span><span>${it.text}</span></div>`;
+        }).join("")}
+      `).join("");
 
-                    </div>
-                </article>
+      document.querySelectorAll("#prepGroups .check-item").forEach(el => el.addEventListener("click", () => {
+        const id = el.dataset.id;
+        state.checks[id] = !state.checks[id];
+        save(); renderPrep();
+      }));
+    }
 
-                <article class="day">
-                    <div class="day-head"><span>Day 03</span> 12/28 (Mon)</div>
-                    <h3 class="route-line">行程：全日暢玩日本環球影城 (USJ)</h3>
-                    <p>詳細內容：今天開啟一整天瘋狂又夢幻的<b>日本環球影城</b>之旅！清晨 06:30 即從西九條住宿點出發前往園區排隊卡位等待開園。園區內擁有滿滿的電影主題設施、精彩現場娛樂表演、哈利波特魔法世界以及超級任天堂世界等，從早到晚一路暢玩至 19:30 再心滿意足返回住宿點休息。</p>
-                    <div class="mini-note">
-                        <b>注意事項💡：</b>環球影城建議提早前往卡位，預計在園區暢玩整整 12 個小時（07:10 - 19:30），請穿著好走的鞋並充飽體力！
-                        <b>注意事項💡：</b>西九條站搭乘 JR 夢咲線僅需 2 站（約 5 分鐘）即可直達環球影城站。
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>超商 / 西九條站周邊</span>
-                        <span><b>午餐</b>環球影城園區內</span>
-                        <span><b>晚餐</b>環球影城 / 西九條站周邊</span>
-                    </div>
-                    <p><b>住宿：</b>1-chōme-9-4 Nishikujō (大阪西九條)</p>
-                    <div class="maplinks">
-                        <a href="https://maps.google.com/?q=Universal+Studios+Japan" target="_blank">📍 日本環球影城</a>
-                    </div>
-                </article>
+    function renderCheckins() {
+      const f = document.getElementById("ciFilter").value;
+      const list = state.checkins.filter(c => f === "全部" || c.area === f);
+      document.getElementById("ciList").innerHTML = list.map((c, i) => `
+        <div class="check-item ${c.done ? "done" : ""}" data-i="${i}">
+          <span>${c.done ? "✅" : "📍"}</span>
+          <span style="flex:1;"><b>${c.name}</b>${c.note ? ` <small style="color:var(--muted);">(${c.note})</small>` : ""}</span>
+          <span class="tag">${c.area}</span>
+        </div>
+      `).join("");
+      document.querySelectorAll("#ciList .check-item").forEach(el => el.addEventListener("click", () => {
+        const item = list[Number(el.dataset.i)];
+        item.done = !item.done;
+        save(); renderCheckins();
+      }));
+    }
 
-                <article class="day">
-                    <div class="day-head"><span>Day 04</span> 12/29 (Tue)</div>
-                    <h3 class="route-line">行程：木津市場與黑門市場 ➡️ 勝尾寺達摩巡禮 ➡️ Harukas 300 夜景</h3>
-                    <p>詳細內容：一早 08:00 先造訪在地人最愛的<b>木津批發市場</b>，09:29 接續逛<b>黑門市場</b>並品嚐超吸睛的<b>哈密瓜雪糕</b>。中午 12:00 在<b>New Babe 炸豬排難波店</b>享用厚切多汁的炸豬排午餐。下午 13:45 轉往大阪北部著名的<b>勝尾寺</b>參拜祈福、與滿山遍野的可愛不倒翁達摩合影。傍晚 16:29 登上 <b>Harukas 300 展望台</b>俯瞰黃昏與百萬夜景，隨後品嚐 <b>Dekasan 三明治</b>，晚餐於<b>御好燒酒場O 難波店</b>大啖道地鐵板料理。</p>
-                    <div style="background: #f1f5f9; border-left: 4px solid var(--brand2); padding: 10px 14px; border-radius: 4px 12px 12px 4px; font-size: 14px; margin: 12px 0;">
-                        🚇 <b>交通路線：</b>
-                        難波站 ➡️ <span style="color:var(--brand2); font-weight:bold;">箕面萱野站</span>（搭乘地鐵御堂筋線直通北大阪急行電鐵）
-                        <br>
-                        🚌 <b>轉乘工具：</b>
-                        從 <span style="color:var(--brand2); font-weight:bold;">箕面萱野站</span> ➡️ <span style="color:var(--brand); font-weight:bold;">勝尾寺</span>（轉乘阪急巴士特急 30 系統或計程車直達山上）
-                    </div>
-                    <div class="mini-note">
-                        <b>注意事項💡 1：</b>勝尾寺下山末班巴士約 17:05，請留意 15:45 左右的回程班次，才能準時於 16:29 抵達天王寺阿倍野展望台。
-                        <br>
-                        <b>注意事項💡 2：</b>Harukas 300 展望台 59 樓洗手間擁有超壯觀的全景落地玻璃，是隱藏版必拍打卡點！
-                        <br>
-                        <b>注意事項💡 3：</b>露天神社是流傳著悲傷浪漫傳說的小巧神社，情侶一同前來可在此祈求愛情長久。
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>木津市場 / 黑門市場小吃</span>
-                        <span><b>午餐</b>New Babe 炸豬排難波店</span>
-                        <span><b>晚餐</b>御好燒酒場O 難波店（吃大阪燒）</span>
-                    </div>
-                    <p><b>住宿：</b>Junction Namba South Hotel Apartment</p>
-                    <div class="maplinks">
-                       <a href="https://maps.google.com/?q=Osaka+Kizu+Wholesale+Market" target="_blank">📍 木津批發市場</a>
-                       <a href="https://maps.google.com/?q=Kuromon+Ichiba+Market" target="_blank">📍 黑門市場</a>
-                       <a href="https://maps.google.com/?q=Katsuo-ji+Temple" target="_blank">📍 勝尾寺</a>
-                       <a href="https://maps.google.com/?q=Abeno+Harukas+300" target="_blank">📍 Harukas 300 展望台</a>
-                    </div>
-                </article>
+    document.getElementById("stopSearch").addEventListener("input", renderDay);
+    document.getElementById("addPrepBtn").addEventListener("click", () => {
+      const inp = document.getElementById("customPrepInput");
+      const v = inp.value.trim();
+      if (!v) return;
+      state.customPrep.push(v); inp.value = "";
+      save(); renderPrep();
+    });
+    document.getElementById("addCiBtn").addEventListener("click", () => {
+      const name = document.getElementById("ciName").value.trim();
+      const note = document.getElementById("ciNote").value.trim();
+      const area = document.getElementById("ciArea").value;
+      if (!name) return;
+      state.checkins.unshift({ name, note, area, done: false });
+      document.getElementById("ciName").value = "";
+      document.getElementById("ciNote").value = "";
+      save(); renderCheckins();
+    });
+    document.getElementById("ciFilter").addEventListener("change", renderCheckins);
 
-                <article class="day">
-                    <div class="day-head"><span>Day 05</span> 12/30 (Wed)</div>
-                    <h3 class="route-line">行程：奈良古都小鹿與世界遺產巡禮 ➡️ 東向商店街散策</h3>
-                    <p>詳細內容：早上 08:00 出發前往奈良！09:47 先到<b>中谷堂</b>觀看震撼的高速搗麻糬示範並品嚐現搗艾草麻糬，接著參訪古老宏偉的<b>興福寺</b>與<b>冰室神社</b>。中午在滿是溫馴小鹿的<b>奈良公園</b>漫步，下午13:00 朝聖擁有巨大青銅佛像的<b>東大寺</b>。下午 14:00 造訪童話般的水谷茶屋、朱紅斑斕的<b>春日大社</b>，15:50 登上<b>若草山</b>俯瞰奈良盆地夕陽。傍晚 17:39 逛逛有頂棚的<b>東向商店街</b>並至<b>奈良市觀光旅遊中心</b>稍作休息，晚上 20:13 返回難波公寓。</p>
-                    <div class="mini-note">
-                        <b>注意事項💡 1：</b>中谷堂以傳統日式麻糬與現場搗麻糬秀聞名，千萬別錯過！
-                        <br>
-                        <b>注意事項💡 2：</b>餵食鹿仙貝時請注意隨身紙張、票券與包包，避免被熱情的小鹿誤食。
-                        <br>
-                        <b>注意事項💡 3：</b>若草山傍晚氣溫下降較快，上山賞景建議隨身攜帶保暖圍巾與手套。
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>難波站周邊</span>
-                        <span><b>午餐</b>奈良公園周邊 / 水谷茶屋 / 東向商店街</span>
-                        <span><b>晚餐</b>東向商店街 / 難波市區</span>
-                    </div>
-                    <p><b>住宿：</b>Junction Namba South Hotel Apartment</p>
-                    <div class="maplinks">
-                        <a href="https://maps.google.com/?q=Nakatanidou" target="_blank">📍 中谷堂</a>
-                        <a href="https://maps.google.com/?q=Kofuku-ji" target="_blank">📍 興福寺</a>
-                        <a href="https://maps.google.com/?q=Nara+Park" target="_blank">📍 奈良公園</a>
-                        <a href="https://maps.google.com/?q=Todai-ji" target="_blank">📍 東大寺</a>
-                        <a href="https://maps.google.com/?q=Kasuga+Taisha" target="_blank">📍 春日大社</a>
-                        <a href="https://maps.google.com/?q=Mount+Wakakusa" target="_blank">📍 若草山</a>
-                    </div>
-                </article>
+    // Drawer & Share & Reset
+    const drawer = document.getElementById("drawer");
+    document.getElementById("drawerDays").innerHTML = DAYS.map((d, i) =>
+      `<button class="btn" data-i="${i}">${d.day} ${d.date}</button>`
+    ).join("");
+    document.getElementById("drawerDays").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      state.dayIdx = Number(b.dataset.i);
+      save(); renderDay(); openTab("itinerary"); drawer.classList.remove("open");
+    }));
+    document.getElementById("menuBtn").addEventListener("click", () => drawer.classList.add("open"));
+    document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
+    drawer.addEventListener("click", e => { if (e.target === drawer) drawer.classList.remove("open"); });
 
-                <article class="day">
-                    <div class="day-head"><span>Day 06</span> 12/31 (Thu)</div>
-                    <h3 class="route-line">行程：心齋橋甜點與購物 ➡️ 難波八阪神社 ➡️ 道頓堀遊船與四天王寺跨年</h3>
-                    <p>詳細內容：跨年夜行程滿滿！上午 11:00 先在人氣名店 <b>Nishiya</b> 享用美味烏龍麵，隨後順遊 <b>MooKEN</b> 泡芙、<b>#C-pla 大阪心斎橋筋北店</b>扭蛋、<b>Melt Chocolate</b> 與 <b>HISEKI 大阪心斎橋店</b>。下午 15:25 朝聖擁有超震撼大獅子頭舞台的<b>難波八阪神社</b>，16:33 返回<b>心齋橋筋商店街</b>採購。傍晚 17:37 大啖<b>章魚家道頓堀 KUKURU</b> 章魚燒，18:41 搭乘<b>道頓堀水上觀光船（未預約！！）</b>欣賞璀璨霓虹。晚間逛<b>道頓堀</b>與<b>本蕨餅之江戶屋 天王寺MIO店</b>，晚上享用<b>千房 千日前本店</b>大阪燒（暫定），23:34 前往歷史悠久的<b>四天王寺</b>參與跨年敲鐘與新年參拜！</p>
-                    <div class="mini-note">
-                        <b>注意事項💡 1：</b>12/31 跨年夜許多店舖會提早打烊，心齋橋購物與伴手禮建議集中於下午時段完成。
-                        <br>
-                        <b>注意事項💡 2：</b>夜間前往四天王寺參拜時，請務必遵守日本傳統參拜步驟：投錢 ➡️ 拍兩下手 ➡️ 合掌祈求 ➡️ 鞠躬。
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>未定</span>
-                        <span><b>午餐</b>Nishiya 烏龍麵（已預約）</span>
-                        <span><b>晚餐</b>千房 千日前本店（暫定，大阪燒、蔥燒、摩登燒、炒麵與鐵板料理）</span>
-                    </div>
-                    <p><b>住宿：</b>Junction Namba South Hotel Apartment</p>
-                    <div class="maplinks">
-                        <a href="https://maps.google.com/?q=Osaka+Castle" target="_blank">📍 大阪城</a>
-                        <a href="https://maps.app.goo.gl/WXoBVGg3XHBc5g5a6" target="_blank">📍 Nishiya 烏龍麵</a>
-                        <a href="https://maps.google.com/?q=Namba+Yasaka+Shrine" target="_blank">📍 難波八阪神社</a>
-                        <a href="https://maps.google.com/?q=Dotonbori" target="_blank">📍 道頓堀</a>
-                        <a href="https://maps.google.com/?q=Shitennoji" target="_blank">📍 四天王寺</a>
-                    </div>
-                </article>
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const d = DAYS[state.dayIdx];
+      const text = `【${d.day} ${d.date}】${d.title}｜住宿：${d.hotel}`;
+      try { await navigator.clipboard.writeText(text); alert("已複製當日行程摘要！"); } catch { alert(text); }
+    });
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (!confirm("確定重設本機勾選、自訂項目與收藏？")) return;
+      localStorage.removeItem(KEY); location.reload();
+    });
 
-                <article class="day">
-                    <div class="day-head"><span>Day 07</span> 01/01 (Fri)</div>
-                    <h3 class="route-line">行程：元旦京都初詣：伏見稻荷千本鳥居 ➡️ 清水寺新年參拜</h3>
-                    <p>詳細內容：元旦新年快樂！早上 07:00 從難波出發前往京都進行新年「初詣」。上午 09:00 抵達<b>伏見稻荷大社</b>，穿過壯觀無比的<b>千本鳥居</b>祈求新年好運；中午 12:00 在 <b>Niku No Odakichi Fushimiinari</b> 享用美食，並順遊 <b>Inariya</b>。下午 14:12 轉往清水寺周邊品嚐 <b>Marumochiya</b> 日式點心，15:24 登上世界遺產<b>清水寺</b>，在著名的清水舞台遠眺京都街景。傍晚 於<b>一寸法師（未預約）</b>享用晚餐後，18:48 悠閒搭車返回難波公寓。</p>
-                    <div class="mini-note">
-                        <b>注意事項💡：</b>1 月 1 日元旦是日本最重要的初詣日，伏見稻荷大社與清水寺周邊皆會實施交通管制且參拜人潮極多，請留意隨身財物並預留步行時間並預留充裕的交通轉乘時間。
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>未定 / 電車早餐</span>
-                        <span><b>午餐</b>伏見稻荷參道商店街</span>
-                        <span><b>晚餐</b>一寸法師 / Shokudo Days（未預約）</span>
-                    </div>
-                    <p><b>住宿：</b>Junction Namba South Hotel Apartment</p>
-                    <div class="maplinks">
-                        <a href="https://maps.google.com/?q=Fushimi+Inari+Taisha" target="_blank">📍 伏見稻荷大社</a>
-                        <a href="https://maps.app.goo.gl/nX7f3MRCKxFpYPXU7" target="_blank">📍 一寸法師 / Shokudo Days</a>
-                        <a href="https://maps.google.com/?q=Kiyomizu-dera" target="_blank">📍 清水寺</a>
-                    </div>
-                </article>
+    // Top button
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => topBtn.style.display = scrollY > 360 ? "block" : "none");
+    topBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 
-                <article class="day">
-                    <div class="day-head"><span>Day 08</span> 01/02 (Sat)</div>
-                    <h3 class="route-line">行程：通天閣與大阪城天守閣 ➡️ 梅田茶屋町逛街 ➡️ 梅田藍天大廈夜景</h3>
-                    <p>詳細內容：上午 08:30 先造訪充滿懷舊浪速風情的<b>通天閣</b>，09:30 轉往雄偉的<b>大阪城</b>並登上<b>大阪城天守閣</b>（1/2 起恢復新年開館）。11:00 前往梅田品嚐人氣千層酥甜點 <b>grenier Umeda branch</b>，12:00 到 <b>OSA COFFEE</b> 喝杯咖啡小憩。下午 13:30 起在<b>扭蛋之森 梅田茶屋町店</b>與 <b>#C-pla 梅田茶屋町店</b>盡情扭蛋，16:00 參拜浪漫的<b>露天神社</b>。17:30 享用美味的<b>心齋橋宮田麵兒-大阪沾麵(未預約)</b>，19:00 登上<b>梅田藍天大廈空中庭園展望台</b>欣賞璀璨夜景，20:30 返回難波公寓整理行李。</p>
-                    <div class="mini-note">
-                        <b>注意事項💡 1：</b>大阪城天守閣於 12/28～1/1 休館，1 月 2 日正好是新年開館首日，建議準時前往避開午後人潮。
-                        <br>
-                        <b>注意事項💡 2：</b>梅田地下街與茶屋町周邊出口眾多，轉乘與步行時建議多留意指標以免迷路。
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>超商 / 咖啡廳</span>
-                        <span><b>午餐</b>千層酥 / OSA COFFEE</span>
-                        <span><b>晚餐</b>心齋橋宮田麵兒-大阪沾麵（未預約）</span>
-                    </div>
-                    <p><b>住宿：</b>Junction Namba South Hotel Apartment</p>
-                    <div class="maplinks">
-                        <a href="https://maps.google.com/?q=Tsutenkaku" target="_blank">📍 通天閣</a>
-                        <a href="https://maps.google.com/?q=Osaka+Castle" target="_blank">📍 大阪城天守閣</a>
-                        <a href="https://maps.google.com/?q=Tsuyu+no+Tenjinja+Shrine" target="_blank">📍 露天神社</a>
-                        <a href="https://maps.google.com/?q=Umeda+Sky+Building" target="_blank">📍 梅田藍天大廈</a>
-                    </div>
-                </article>
+    // Countdown
+    const target = new Date("2026-12-26T09:00:00+08:00").getTime();
+    const pad = n => String(n).padStart(2, "0");
+    const tick = () => {
+      let diff = target - Date.now();
+      if (diff <= 0) { ["cd-d","cd-h","cd-m","cd-s"].forEach((id,i)=>document.getElementById(id).textContent=i? "00":"0"); return; }
+      document.getElementById("cd-d").textContent = Math.floor(diff / 86400000); diff %= 86400000;
+      document.getElementById("cd-h").textContent = pad(Math.floor(diff / 3600000)); diff %= 3600000;
+      document.getElementById("cd-m").textContent = pad(Math.floor(diff / 60000)); diff %= 60000;
+      document.getElementById("cd-s").textContent = pad(Math.floor(diff / 1000));
+    };
+    tick(); setInterval(tick, 1000);
 
-                <article class="day">
-                    <div class="day-head"><span>Day 09</span> 01/03 (Sun)</div>
-                    <h3 class="route-line">行程：難波市區 ➡️ 關西國際機場 ✈ 桃園機場</h3>
-                    <p>詳細內容：歡樂的關西年末跨年九日之旅來到尾聲。早上 08:00 在 Junction Namba 公寓整理行李並辦理退房，檢查是否有遺漏的戰利品後享用早餐。隨後搭乘南海電鐵急行或空港急行直奔<b>關西國際機場</b>，預計於 13:30 抵達機場辦理登機與託運手續，在免稅店進行最後一輪伴手禮採購後，帶著滿滿的不倒翁祝福與美好回憶返回桃園機場。</p>
-                    <div class="mini-note">
-                        <b>注意事項💡 1：</b>1 月 3 日適逢日本新年連假收假高峰，國際航班建議至少提前 2.5 至 3 小時抵達機場辦理報到手續與託運，建議提早出發預留充裕時間。
-                    </div>
-                    <div class="meals">
-                        <span><b>早餐</b>難波周邊超商 / 餐廳</span>
-                        <span><b>午餐</b>關西機場免稅店 （飛機無附餐食）</span>
-                        <span><b>晚餐</b>溫暖的家</span>
-                    </div>
-                    <p><b>住宿：</b>溫暖的家</p>
-                    <div class="maplinks">
-                        <a href="https://maps.google.com/?q=Kansai+International+Airport" target="_blank">📍 關西國際機場</a>
-                    </div>
-                </article>
+    // Open-Meteo
+    const codeMap = {0:"晴朗",1:"大致晴朗",2:"局部多雲",3:"陰天",45:"霧",61:"小雨",63:"中雨",71:"小雪",80:"陣雨"};
+    document.querySelectorAll("[data-lat]").forEach(async card => {
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${card.dataset.lat}&longitude=${card.dataset.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1`);
+        const data = await res.json();
+        card.querySelector(".w-temp").textContent = Math.round(data.current.temperature_2m) + "°C";
+        card.querySelector(".w-code").textContent = codeMap[data.current.weather_code] || "更新";
+        card.querySelector(".w-rain").textContent = (data.daily.precipitation_probability_max?.[0] ?? "--") + "%";
+        card.querySelector(".w-wind").textContent = Math.round(data.current.wind_speed_10m ?? 0) + "km/h";
+      } catch {
+        card.querySelector(".w-code").textContent = "離線";
+      }
+    });
 
-            </div>
-        </section>
-
-        <section id="weather" style="margin-bottom:34px;">
-            <span class="section-kicker">Live Weather</span>
-            <h2>天氣</h2>
-            <p class="section-desc">自動抓取 Open-Meteo 當地最新天氣，冬季出遊防寒、保暖不可少。旅行日當天再看最準，天氣預報不是神諭，別跟它硬剛。</p>
-            <br>
-            <div class="weather-grid">
-                <div class="weather-card" data-weather-lat="34.666" data-weather-lon="135.502">
-                    <div class="weather-top">
-                        <h3>大阪 (難波/心齋橋)</h3>
-                        <span>Day 1, 2, 4, 6, 8, 9</span>
-                    </div>
-                    <div class="weather-main">
-                        <div class="weather-temp">--°C</div>
-                        <div class="weather-code">載入中</div>
-                    </div>
-                    <p class="weather-detail">降雨機率：<b class="weather-rain">--%</b> ｜ 風速：<b class="weather-wind">-- km/h</b></p>
-                </div>
-                <div class="weather-card" data-weather-lat="35.011" data-weather-lon="135.768">
-                    <div class="weather-top">
-                        <h3>京都 / 嵐山</h3>
-                        <span>Day 1, 2, 7</span>
-                    </div>
-                    <div class="weather-main">
-                        <div class="weather-temp">--°C</div>
-                        <div class="weather-code">載入中</div>
-                    </div>
-                    <p class="weather-detail">降雨機率：<b class="weather-rain">--%</b> ｜ 風速：<b class="weather-wind">-- km/h</b></p>
-                </div>
-                <div class="weather-card" data-weather-lat="34.665" data-weather-lon="135.432">
-                    <div class="weather-top">
-                        <h3>日本環球影城 (USJ)</h3>
-                        <span>Day 3</span>
-                    </div>
-                    <div class="weather-main">
-                        <div class="weather-temp">--°C</div>
-                        <div class="weather-code">載入中</div>
-                    </div>
-                    <p class="weather-detail">降雨機率：<b class="weather-rain">--%</b> ｜ 風速：<b class="weather-wind">-- km/h</b></p>
-                </div>
-                <div class="weather-card" data-weather-lat="34.685" data-weather-lon="135.832">
-                    <div class="weather-top">
-                        <h3>奈良公園 / 東大寺</h3>
-                        <span>Day 5</span>
-                    </div>
-                    <div class="weather-main">
-                        <div class="weather-temp">--°C</div>
-                        <div class="weather-code">載入中</div>
-                    </div>
-                    <p class="weather-detail">降雨機率：<b class="weather-rain">--%</b> ｜ 風速：<b class="weather-wind">-- km/h</b></p>
-                </div> <!-- 👈 修正：補上原本漏掉的閉合標籤 -->
-            </div>
-        </section>  
-
-
-        <section id="hotels" style="margin-bottom:34px;">
-            <span class="section-kicker">Accommodation</span>
-            <h2>已訂住宿明細</h2>
-            <div class="hotel-list">
-                
-                <!-- 第一間：京都五條 -->
-                <div class="hotel" style="margin-bottom: 16px;">
-                    <div class="date">2026/12/26-2026/12/27</div>
-                    <div>
-                        <h3 style="margin:0 0 4px">Fuji Hotel Kyoto Gojo</h3>
-                        <p style="margin:0;color:var(--muted);font-size:14px">📍 日本〒600-8178 Kyoto, Shimogyo Ward, Kagiyacho, 330番地</p>
-                        <p style="margin:4px 0 0;color:var(--muted);font-size:14px">📞 聯絡電話：+81-753665865 ｜ <span style="color:emerald;font-weight:bold;">入住 1 晚</span></p>
-                        <div class="maplinks">
-                            <a href="https://maps.app.goo.gl/zyT1W3N9eSv3mGMy8" target="_blank">📍 Fuji Hotel Kyoto Gojo</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 第二間：西九條 -->
-                <div class="hotel" style="margin-bottom: 16px;">
-                    <div class="date">2026/12/27-2026/12/29</div>
-                    <div>
-                        <h3 style="margin:0 0 4px">西九條包棟/公寓式住宅</h3>
-                        <p style="margin:0;color:var(--muted);font-size:14px">📍 1-chōme-9-4 Nishikujō, 此花區, 大阪市, 日本</p>
-                        <p style="margin:4px 0 0;color:var(--muted);font-size:14px">📞 聯絡電話：Airbnb ｜ <span style="color:emerald;font-weight:bold;">入住 2 晚 (鄰近環球影城),可洗衣服</span></p>
-                        <div class="maplinks">
-                            <a href="https://maps.app.goo.gl/4PYoxR5BxonHSz3A8" target="_blank">📍 西九條包棟/公寓式住宅</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 第三間：難波南 -->
-                <div class="hotel">
-                    <div class="date">2026/12/29-2027/1/3</div>
-                    <div>
-                        <h3 style="margin:0 0 4px">難波南JUNCTION</h3>
-                        <p style="margin:0;color:var(--muted);font-size:14px">📍 2-chōme-9-9 Ebisuhonmachi, 浪速區, 556-0013 大阪市, 日本</p>
-                        <p style="margin:4px 0 0;color:var(--muted);font-size:14px">📞 聯絡電話：+81-8032299588 ｜ <span style="color:emerald;font-weight:bold;">入住 5 晚,房型：2張雙人床,可洗衣服</span></p>
-                        <div class="maplinks">
-                            <a href="https://maps.app.goo.gl/BjtbseUjruJs1JjP6" target="_blank">📍 難波南JUNCTION</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="checklist-sec" style="margin-bottom:42px;">
-            <span class="section-kicker">Checklist</span>
-            <h2>🧳 攜帶物品檢查清單</h2>
-            
-            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
-                
-                <!-- 群組 1：📄 重要文件 -->
-                <div class="food-card" style="display: flex; flex-direction: column; gap: 8px;">
-                    <h4 class="font-bold text-rose-400" style="margin: 0 0 8px 0; color: var(--brand); font-size: 16px;">📄 重要文件</h4>
-                    <label><input type="checkbox"><span>護照</span></label>
-                    <label><input type="checkbox"><span>身分證 / 居留證</span></label>
-                    <label><input type="checkbox"><span>交通卡</span></label>
-                    <label><input type="checkbox"><span>日幣現金</span></label>
-                    <label><input type="checkbox"><span>外幣卡</span></label>
-                    <label><input type="checkbox"><span>機票</span></label>
-                    <label><input type="checkbox"><span>飯店憑證</span></label>
-                    <label><input type="checkbox"><span>VisitJapan Visa</span></label>
-                    <label><input type="checkbox"><span>門擋</span></label>
-                    <label><input type="checkbox"><span>鑰匙🔑</span></label>
-                </div>
-
-                <!-- 群組 2：🔌3C 產品 -->
-                <div class="food-card" style="display: flex; flex-direction: column; gap: 8px;">
-                    <h4 class="font-bold text-rose-400" style="margin: 0 0 8px 0; color: var(--brand); font-size: 16px;">🔌 3C 產品</h4>
-                    <label><input type="checkbox"><span>轉接插頭</span></label>
-                    <label><input type="checkbox"><span>行充</span></label>
-                    <label><input type="checkbox"><span>充電器 + 線</span></label>
-                    <label><input type="checkbox"><span>DJI Pocket 3 + 充電線</span></label>
-                    <label><input type="checkbox"><span>吹風機 + 頭</span></label>
-                </div>
-
-                <!-- 群組 3：👕個人衣物 -->
-                <div class="food-card" style="display: flex; flex-direction: column; gap: 8px;">
-                    <h4 class="font-bold text-rose-400" style="margin: 0 0 8px 0; color: var(--brand); font-size: 16px;">👕 個人衣物</h4>
-                    <label><input type="checkbox"><span>衣服</span></label>
-                    <label><input type="checkbox"><span>褲子</span></label>
-                    <label><input type="checkbox"><span>防寒/防風外套</span></label>
-                    <label><input type="checkbox"><span>毛帽</span></label>
-                    <label><input type="checkbox"><span>圍巾（非必需）</span></label>
-                    <label><input type="checkbox"><span>內衣褲</span></label>
-                    <label><input type="checkbox"><span>襪子</span></label>
-                    <label><input type="checkbox"><span>內搭 / 打㡳</span></label>
-                    <label><input type="checkbox"><span>折疊傘</span></label>
-                    <label><input type="checkbox"><span>常備藥(腸胃、感冒藥)</span></label>
-                    <label><input type="checkbox"><span>口罩</span></label>
-                </div>
-
-                <!-- 群組 4：🧴盥洗保養 -->
-                <div class="food-card" style="display: flex; flex-direction: column; gap: 8px;">
-                    <h4 class="font-bold text-rose-400" style="margin: 0 0 8px 0; color: var(--brand); font-size: 16px;">🧴 盥洗、保養用品</h4>
-                    <label><input type="checkbox"><span>保養品</span></label>
-                    <label><input type="checkbox"><span>化妝品(非必需)</span></label>
-                    <label><input type="checkbox"><span>防曬</span></label>
-                    <label><input type="checkbox"><span>衛生棉(非必需)</span></label>
-                    <label><input type="checkbox"><span>牙刷、牙膏</span></label>
-                    <label><input type="checkbox"><span>面紙、濕紙巾</span></label>
-                    <label><input type="checkbox"><span>隱眼+沖洗液</span></label>
-                    <label><input type="checkbox"><span>眼鏡</span></label>
-                    <label><input type="checkbox"><span>太陽眼鏡🕶️</span></label>
-                </div>
-
-            </div>
-        </section>
-    </main>
-
-    <button id="top">▲</button>
-
-    <footer style="text-align:center;padding:30px;font-size:12px;color:var(--muted);background:#fff;border-top:1px solid var(--line);"> <!-- 👈 修正：移除錯誤拼寫 style="text-center;" -->
-        © 2026-2027 大阪跨年小本本 🚀 祝旅途愉快！
-    </footer>
-
-    <script>
-        // 返回頂部按鈕
-        const topBtn=document.getElementById('top');
-        window.addEventListener('scroll',()=>{topBtn.style.display=scrollY>500?'block':'none'});
-        topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-        
-        // 行李清單快取記憶（👈 修正：改用 #checklist-sec 當作搜尋標的，完美綁定 LocalStorage 記憶勾選狀態）
-        const key='osakaTripChecklist';
-        const boxes=[...document.querySelectorAll('#checklist-sec input')];
-        try{const saved=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach((b,i)=>b.checked=!!saved[i]);}catch(e){}
-        boxes.forEach((b,i)=>b.addEventListener('change',()=>localStorage.setItem(key,JSON.stringify(boxes.map(x=>x.checked)))));
-
-        // 起飛倒數計時器 (目標：2026/12/26 08:55)
-        (function(){
-          const target = new Date('2026-12-26T08:55:00+08:00').getTime();
-          const ids = ['cd-days','cd-hours','cd-mins','cd-secs'].map(id=>document.getElementById(id));
-          if(ids.some(x=>!x)) return;
-          function pad(n){return String(n).padStart(2,'0')}
-          function tick(){
-            let diff = target - Date.now();
-            if(diff <= 0){
-              ids[0].textContent='0'; ids[1].textContent='00'; ids[2].textContent='00'; ids[3].textContent='00';
-              return;
-            }
-            const d = Math.floor(diff/86400000); diff%=86400000;
-            const h = Math.floor(diff/3600000); diff%=3600000;
-            const m = Math.floor(diff/60000); diff%=60000;
-            const s = Math.floor(diff/1000);
-            ids[0].textContent=d; ids[1].textContent=pad(h); ids[2].textContent=pad(m); ids[3].textContent=pad(s);
-          }
-          tick(); setInterval(tick,1000);
-        })();
-
-        // 天氣 API (Open-Meteo) 抓取邏輯
-        (function(){
-          const codeMap = {0:'晴朗',1:'大致晴朗',2:'局部多雲',3:'陰天',45:'霧',48:'霧凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'中雨',65:'大雨',71:'小雪',73:'中雪',75:'大雪',80:'陣雨',81:'陣雨',82:'強陣雨',95:'雷雨',96:'雷雨冰雹',99:'強雷雨冰雹'};
-          document.querySelectorAll('[data-weather-lat]').forEach(async card=>{
-            const lat=card.dataset.weatherLat, lon=card.dataset.weatherLon;
-            const temp=card.querySelector('.weather-temp');
-            const code=card.querySelector('.weather-code');
-            const rain=card.querySelector('.weather-rain');
-            const wind=card.querySelector('.weather-wind');
-            try{
-              const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1`;
-              const res=await fetch(url);
-              if(!res.ok) throw new Error('weather fetch failed');
-              const data=await res.json();
-              temp.textContent=Math.round(data.current.temperature_2m)+'°C';
-              code.textContent=codeMap[data.current.weather_code] || '天氣更新';
-              rain.textContent=(data.daily.precipitation_probability_max?.[0] ?? '--')+'%';
-              wind.textContent=Math.round(data.current.wind_speed_10m ?? 0)+' km/h';
-            }catch(e){
-              temp.textContent='--°C'; code.textContent='無法載入'; rain.textContent='--%'; wind.textContent='-- km/h';
-            }
-          });
-        })();
-    </script>
+    renderDay(); renderPrep(); renderCheckins();
+  </script>
 </body>
 </html>
