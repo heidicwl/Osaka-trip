@@ -441,18 +441,12 @@
       </div>
     </header>
 
-    <div class="quick-pills">
-      <a class="pill-chip" href="#flightsCard" onclick="openTab('stay')">✈️ SL396/SL397</a>
-      <a class="pill-chip" href="#weatherBox" onclick="openTab('stay')">🌤️ 即時天氣</a>
-      <a class="pill-chip" href="#hotelsBox" onclick="openTab('stay')">🏨 已訂住宿</a>
-      <a class="pill-chip" href="#checklist-sec" onclick="openTab('prep')">🧳 行李清單</a>
-    </div>
-
     <nav class="tabs">
       <button class="tab active" data-tab="itinerary"><span>🗓️</span>每日行程</button>
-      <button class="tab" data-tab="stay"><span>🏨</span>航班住宿</button>
-      <button class="tab" data-tab="prep"><span>🧳</span>行前準備</button>
-      <button class="tab" data-tab="checkin"><span>📍</span>打卡地點</button>
+      <button class="tab" data-tab="stay"><span>🏨</span>航班、住宿、天氣</button>
+      <button class="tab" data-tab="weather"><span>🌞</span>即時天氣</button>
+      <button class="tab" data-tab="prep"><span>🧳</span>收拾行李進度表</button>
+      <button class="tab" data-tab="checkin"><span>📍</span>購買清單</button>
     </nav>
 
     <section id="panel-itinerary" class="panel active">
@@ -494,9 +488,17 @@
           <div><b>SL397</b><br><small>03h00m</small></div>
           <div><b>桃園 T1</b><br><small>01/03 15:40</small></div>
         </div>
-        <p style="margin-top:10px;">• <b>南海電鐵 Rapi:t / 特急</b>：往難波/心齋橋最快（約 38 分鐘）。<br>• <b>JR 關空快速 / Haruka</b>：直奔天王寺、梅田或京都。</p>
+        <p style="margin-top:10px;">• <b>南海電鐵 Rapi:t / 特急</b>：往難波/心齋橋最快（約 38 分鐘）。<br>• <b>JR 關空快速 / Haruka</b>：直奔天王寺、大阪或京都。</p>
       </div>
 
+    <!-- 2. 獨立天氣分頁 -->
+    <section id="panel-weather" class="panel">
+      <div class="card" style="background:var(--yellow-soft);">
+        <h3>🌤️ 關西即時天氣（Open-Meteo）</h3>
+        <p>冬季出遊防寒、保暖不可少；旅行日當天再看最準，天氣預報不是神諭，別跟它硬剛。</p>
+        <button class="btn" id="refreshWeatherBtn" style="margin-top:6px;">🔄 重新抓取天氣</button>
+      </div>
+      
       <div id="weatherBox">
         <div class="weather-grid">
           <div class="w-card" data-lat="34.666" data-lon="135.502">
@@ -564,10 +566,10 @@
 
     <section id="panel-checkin" class="panel">
       <div class="card">
-        <h3>📍 新增打卡地點</h3>
-        <input class="input" id="ciName" placeholder="例如：哈密瓜雪糕 / 勝尾寺達摩" style="margin-bottom:8px;" />
+        <h3>📍 新增購買清單</h3>
+        <input class="input" id="ciName" placeholder="品項：NY 起司奶油脆餅" style="margin-bottom:8px;" />
         <div class="row-2" style="grid-template-columns:1fr 110px;">
-          <input class="input" id="ciNote" placeholder="備註（選填）" />
+          <input class="input" id="ciNote" placeholder="google map 連結（選填）" />
           <select class="select" id="ciArea">
             <option value="大阪">大阪</option>
             <option value="京都">京都</option>
@@ -577,7 +579,7 @@
         <button class="btn primary" id="addCiBtn" style="width:100%;margin-top:8px;">+ 新增打卡地點</button>
       </div>
       <div class="filter-bar">
-        <strong style="font-size:13px;">打卡清單</strong>
+        <strong style="font-size:13px;">購買清單</strong>
         <select class="select" id="ciFilter" style="width:auto;margin-left:auto;">
           <option value="全部">全部</option>
           <option value="大阪">大阪</option>
@@ -708,23 +710,6 @@
       { group: "👕 個人衣物", items: ["衣服", "褲子", "防寒/防風外套", "毛帽", "圍巾（非必需）", "內衣褲", "襪子", "內搭 / 打底", "折疊傘", "常備藥(腸胃、感冒藥)", "口罩"] },
       { group: "🧴 盥洗、保養用品", items: ["保養品", "化妝品(非必需)", "防曬", "衛生棉(非必需)", "牙刷、牙膏", "面紙、濕紙巾", "隱眼+沖洗液", "眼鏡", "太陽眼鏡🕶️"] }
     ];
-
-    const KEY = "osaka_handbook_neo_v2";
-    const state = Object.assign({
-      dayIdx: 0,
-      bookmarks: [],
-      mapOverrides: {},
-      checks: {},
-      customPrep: [],
-      checkins: [
-        { name: "勝尾寺不倒翁達摩", area: "大阪", note: "求新年大吉", done: false },
-        { name: "哈密瓜雪糕", area: "大阪", note: "黑門市場", done: false },
-        { name: "伏見稻荷千本鳥居", area: "京都", note: "元旦初詣", done: false }
-      ]
-    }, JSON.parse(localStorage.getItem(KEY) || "{}"));
-
-    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
-    const openEditors = new Set();
 
     function openTab(name) {
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
