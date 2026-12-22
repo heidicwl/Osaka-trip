@@ -85,7 +85,7 @@
       color: var(--ink);
       text-decoration: none;
     }
-    .readonly-link.active { background: var(--mint); }
+    .readonly-link.active { background: var(--mint); pointer-events: none; }
     .readonly-link:active, .btn:active, .tab:active, .date-node:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141414; }
 
     .readonly-banner {
@@ -652,7 +652,7 @@
       },
       { day: "Day 03", date: "12/28", week: "週一", icon: "🎢", title: "整天暢玩日本環球影城 (USJ)", hotel: "1-chōme-9-4 Nishikujō (大阪西九條)",
         stops: [
-          { time: "06:30", name: "西九條出發 → 日本環球影城", transit: "JR 夢咲線（約 5 分鐘）", meal: "超商早餐", note: "預計暢玩 07:10–19:30，穿好走的鞋。" }
+          { time: "07:00", name: "日本環球影城", transit: "JR 夢咲線（約 5 分鐘）", meal: "超商早餐，午餐園內自理", note: "預計暢玩 07:00–19:30，穿好走的鞋。" }
         ]
       },
       { day: "Day 04", date: "12/29", week: "週二", icon: "🎎", title: "木津/黑門市場 → 勝尾寺 → HISEKI → Harukas 300", hotel: "Junction Namba South Hotel Apartment",
@@ -697,9 +697,9 @@
       { day: "Day 07", date: "01/01", week: "週五", icon: "🧧", title: "元旦京都初詣：伏見稻荷 → 清水寺", hotel: "Junction Namba South Hotel Apartment",
         stops: [
           { time: "09:00", name: "伏見稻荷大社 千本鳥居", note: "元旦人潮極多，預留交通管制時間。" },
-          { time: "12:00", name: "Niku No Odakichi Fushimiinari", meal: "小吃", note: "順便逛商店街。" },
-          { time: "12:30", name: "Inariya", meal: "小吃", note: "順便逛商店街。" },
-          { time: "13:00", name: "Marumochiya", meal: "小吃", note: "順便逛商店街。" },
+          { time: "12:00", name: "Niku No Odakichi Fushimiinari", meal: "禦好燒", note: "順便逛商店街。" },
+          { time: "12:30", name: "Inariya", meal: "煎餅", note: "順便逛商店街。" },
+          { time: "13:00", name: "Marumochiya", meal: "水信玄餅｜三色串麻糬（紅豆/抹茶/御手洗）", note: "順便逛商店街。" },
           { time: "14:00", name: "金閣寺", note: "強烈建議順遊：北野天滿宮（求考運首選）車程約 5 分鐘至「北野白梅町」站下車，再步行約 5 分鐘即可抵達。" },
           { time: "16:00", name: "清水寺", note: "音羽瀑布（學業成就水道）：三道水流分別對應不同願望，正面看最左邊的水道代表學業成就（中間多為戀愛、最右為延命/健康）。用長柄杓舀水喝一口、專心許一個願即可，記得只挑一道、別貪心喝太多。" },
           { time: "18:00", name: "一寸法師 / Shokudo Days（未預約）", meal: "晚餐（拉麵🍜）", note: "可選別的，吃完飯就回難波。" }
@@ -754,12 +754,16 @@
     }
 
     const isReadonly = new URLSearchParams(location.search).get("view") === "readonly";
+    const readonlyUrl = `${location.origin}${location.pathname}?view=readonly`;
+    const link = document.getElementById("readonlyLink");
     if (isReadonly) {
       document.body.classList.add("readonly");
-      const link = document.getElementById("readonlyLink");
       link.classList.add("active");
-      link.textContent = "✏️ 切換編輯模式";
-      link.href = location.pathname;
+      link.textContent = "👁️ 只供閱覽中";
+      link.removeAttribute("href");
+    } else {
+      link.href = "?view=readonly";
+      link.title = `只供閱覽連結：${readonlyUrl}`;
     }
 
     const save = () => { if (!isReadonly) localStorage.setItem(KEY, JSON.stringify(state)); };
