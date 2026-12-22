@@ -140,6 +140,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+    .countdown.expired { display: none; }
     .countdown small { display: block; opacity: 0.9; font-weight: 700; }
     .countdown strong { font-size: 15px; font-weight: 900; }
 
@@ -472,7 +473,7 @@
     </nav>
 
     <section id="panel-itinerary" class="panel active">
-      <div class="countdown">
+      <div class="countdown" id="countdownBox">
         <div>
           <small>桃園機場 T1・SL396</small>
           <strong>距離起飛 2026/12/26 09:00</strong>
@@ -669,7 +670,7 @@
       },
       { day: "Day 05", date: "12/30", week: "週三", icon: "🦌", title: "奈良古都小鹿與世界遺產 → 東向商店街", hotel: "Junction Namba South Hotel Apartment",
         stops: [
-          { time: "10:00", name: "中谷堂", meal: "小吃", note: "看高速搗麻糬秀。" },
+          { time: "10:00", name: "中谷堂", meal: "麻糬，早餐自理", note: "看高速搗麻糬秀，抹茶麻糬推薦🍵。" },
           { time: "10:30", name: "興福寺 → 冰室神社", note: "寺廟和神社走走。" },
           { time: "12:00", name: "奈良公園 → 東大寺", meal: "午餐自理（可在東大寺附近吃）", note: "小心鹿仙貝與隨身紙張。" },
           { time: "13:30", name: "水谷茶屋 → 春日大社 → 若草山", note: "拍照散步為主，傍晚山上氣溫低，注意保暖。" },
@@ -1018,17 +1019,28 @@
     window.addEventListener("scroll", () => topBtn.style.display = scrollY > 360 ? "block" : "none");
     topBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 
+    const countdownBox = document.getElementById("countdownBox");
     const target = new Date("2026-12-26T09:00:00+08:00").getTime();
     const pad = n => String(n).padStart(2, "0");
+    let timerId = null;
     const tick = () => {
       let diff = target - Date.now();
-      if (diff <= 0) { ["cd-d","cd-h","cd-m","cd-s"].forEach((id,i)=>document.getElementById(id).textContent=i? "00":"0"); return; }
+      if (diff <= 0) {
+        countdownBox?.classList.add("expired");
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        return;
+      }
+      countdownBox?.classList.remove("expired");
       document.getElementById("cd-d").textContent = Math.floor(diff / 86400000); diff %= 86400000;
       document.getElementById("cd-h").textContent = pad(Math.floor(diff / 3600000)); diff %= 3600000;
       document.getElementById("cd-m").textContent = pad(Math.floor(diff / 60000)); diff %= 60000;
       document.getElementById("cd-s").textContent = pad(Math.floor(diff / 1000));
     };
-    tick(); setInterval(tick, 1000);
+    tick();
+    if (target > Date.now()) timerId = setInterval(tick, 1000);
 
     const codeMap = {0:"晴朗",1:"大致晴朗",2:"局部多雲",3:"陰天",45:"霧",61:"小雨",63:"中雨",71:"小雪",80:"陣雨"};
     async function loadWeather() {
