@@ -232,7 +232,7 @@
     .day-sub { font-size: 12px; font-weight: 700; color: var(--muted); }
 
     .filter-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
-    .input, .select {
+    .input, .select, .textarea {
       width: 100%;
       border: var(--border);
       border-radius: 12px;
@@ -241,7 +241,9 @@
       font-weight: 700;
       background: #fff;
       color: var(--ink);
+      font-family: inherit;
     }
+    .textarea { resize: vertical; min-height: 70px; line-height: 1.45; }
     .count-badge {
       flex-shrink: 0;
       border: 2px solid var(--ink);
@@ -312,13 +314,48 @@
     .tag.peach { background: var(--peach); }
     .tag.yellow { background: var(--yellow-soft); }
 
-    .stop-note { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    .stop-note { margin-top: 8px; font-size: 12.5px; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+
+    .stop-checklist {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed var(--ink);
+    }
+    .stop-checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .stop-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: var(--paper);
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stop-check-item:last-child { margin-bottom: 0; }
+    .stop-check-item.done {
+      background: #f4f4f5;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    body.readonly .stop-check-item { cursor: default; }
 
     .stop-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: 8px;
     }
     .stop-links a { font-size: 12px; font-weight: 800; color: var(--blue); text-decoration: none; }
@@ -335,7 +372,7 @@
     .mini-btn.danger { background: var(--rose); }
     .mini-btn.primary { background: var(--blue); color: #fff; }
 
-    .map-editor, .ci-editor {
+    .map-editor, .note-editor, .ci-editor {
       margin-top: 8px;
       padding: 10px;
       border: 2px dashed var(--ink);
@@ -343,7 +380,7 @@
       background: #fafaf9;
       display: none;
     }
-    .map-editor.open, .ci-editor.open { display: block; }
+    .map-editor.open, .note-editor.open, .ci-editor.open { display: block; }
     .map-editor-actions, .ci-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
 
     .card {
@@ -653,7 +690,7 @@
       },
       { day: "Day 03", date: "12/28", week: "週一", icon: "🎢", title: "整天暢玩日本環球影城 (USJ)", hotel: "1-chōme-9-4 Nishikujō (大阪西九條)",
         stops: [
-          { time: "07:00", name: "日本環球影城", transit: "JR 夢咲線（約 5 分鐘）", meal: "超商早餐，午餐園內自理", note: "預計暢玩 07:00–19:30，穿好走的鞋。" }
+          { time: "07:00", name: "日本環球影城", transit: "JR 夢咲線（約 5 分鐘）", meal: "超商早餐，午餐園內自理", note: "預計暢玩 07:00–19:30，穿好走的鞋。", group: "📄 必帶物品", items: ["100日元硬幣🪙（寄行李用）", "護照（退稅用）", "一次性雨衣（避免下雨，或玩遊樂設施淋濕）", "行動電源", "小零食", "水杯", "運動鞋👟"] }
         ]
       },
       { day: "Day 04", date: "12/29", week: "週二", icon: "🎎", title: "木津/黑門市場 → 勝尾寺 → HISEKI → Harukas 300", hotel: "Junction Namba South Hotel Apartment",
@@ -739,6 +776,7 @@
       dayIdx: 0,
       bookmarks: [],
       mapOverrides: {},
+      noteOverrides: {},
       checks: {},
       customPrep: [],
       checkins: [
@@ -749,6 +787,7 @@
     let state;
     try {
       state = { ...defaultState, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+      state.noteOverrides = state.noteOverrides || {};
       state.checkins = (state.checkins || []).map((c, idx) => ({ id: c.id || `ci-${idx}-${Date.now()}`, ...c }));
     } catch {
       state = structuredClone(defaultState);
@@ -769,7 +808,14 @@
 
     const save = () => { if (!isReadonly) localStorage.setItem(KEY, JSON.stringify(state)); };
     const openMapEditors = new Set();
+    const openNoteEditors = new Set();
     const openCiEditors = new Set();
+
+    const escapeHtml = (str = "") => String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
 
     function openTab(name) {
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
@@ -782,6 +828,12 @@
       if (stop.mapUrl) return stop.mapUrl;
       const clean = stop.name.split("→")[0].replace(/（.*?）/g, "").replace(/\(.*?\)/g, "").trim();
       return `https://maps.google.com/?q=${encodeURIComponent(clean)}`;
+    }
+
+    function getStopNote(stop, key) {
+      return Object.prototype.hasOwnProperty.call(state.noteOverrides, key)
+        ? state.noteOverrides[key]
+        : (stop.note || "");
     }
 
     function renderDay() {
@@ -808,18 +860,40 @@
       `;
 
       const q = document.getElementById("stopSearch").value.trim().toLowerCase();
-      const rows = d.stops.map((s, rawIdx) => ({ s, rawIdx })).filter(({ s }) =>
-        !q || `${s.name} ${s.note || ""} ${s.transit || ""} ${s.meal || ""}`.toLowerCase().includes(q)
+      const rows = d.stops.map((s, rawIdx) => ({ s, rawIdx, key: `${state.dayIdx}-${rawIdx}` })).filter(({ s, key }) =>
+        !q || `${s.name} ${getStopNote(s, key)} ${s.transit || ""} ${s.meal || ""} ${(s.items || []).join(" ")}`.toLowerCase().includes(q)
       );
       document.getElementById("stopCount").textContent = `${rows.length} 站`;
 
       const tl = document.getElementById("timeline");
-      tl.innerHTML = rows.map(({ s, rawIdx }) => {
-        const key = `${state.dayIdx}-${rawIdx}`;
+      tl.innerHTML = rows.map(({ s, rawIdx, key }) => {
         const saved = state.bookmarks.includes(key);
         const mapUrl = getMapUrl(s, key);
-        const editorOpen = !isReadonly && openMapEditors.has(key);
+        const noteText = getStopNote(s, key);
+        const mapEditorOpen = !isReadonly && openMapEditors.has(key);
+        const noteEditorOpen = !isReadonly && openNoteEditors.has(key);
         const showMap = !(d.date === "12/27" && (s.hideMap || s.name.trim() === "回大阪"));
+
+        const hasItems = Array.isArray(s.items) && s.items.length > 0;
+        const doneCount = hasItems ? s.items.filter(item => !!state.checks[`stop:${state.dayIdx}:${rawIdx}:${item}`]).length : 0;
+        const checklistHtml = hasItems ? `
+          <div class="stop-checklist">
+            <div class="stop-checklist-head">
+              <span>${s.group || "📌 必帶物品"}</span>
+              <span>${doneCount} / ${s.items.length}</span>
+            </div>
+            ${s.items.map(item => {
+              const checkKey = `stop:${state.dayIdx}:${rawIdx}:${item}`;
+              const isDone = !!state.checks[checkKey];
+              return `
+                <div class="stop-check-item ${isDone ? "done" : ""}" data-stop-check="${checkKey}">
+                  <span>${isDone ? "☑️" : "⬜"}</span>
+                  <span>${item}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : "";
 
         return `
           <div class="stop">
@@ -834,33 +908,48 @@
                 ${s.transit ? `<span class="tag blue">🚇 ${s.transit}</span>` : ""}
                 ${s.meal ? `<span class="tag peach">🍽️ ${s.meal}</span>` : ""}
               </div>
-              ${s.note ? `<div class="stop-note">💡 ${s.note}</div>` : ""}
+              ${noteText ? `<div class="stop-note">💡 ${escapeHtml(noteText)}</div>` : ""}
+              ${checklistHtml}
+              <div class="stop-links">
+                ${showMap ? `<a target="_blank" rel="noopener" href="${mapUrl}">📍 Google Maps</a>` : ""}
+                ${showMap ? `<button class="edit-map-btn edit-only" data-edit="${key}">✏️ 改地圖</button>` : ""}
+                <button class="edit-map-btn edit-only" data-edit-note="${key}">📝 改筆記</button>
+              </div>
               ${showMap ? `
-                <div class="stop-links">
-                  <a target="_blank" rel="noopener" href="${mapUrl}">📍 Google Maps</a>
-                  <button class="edit-map-btn edit-only" data-edit="${key}">✏️ 改地圖</button>
-                </div>
-                <div class="map-editor edit-only ${editorOpen ? "open" : ""}" data-editor="${key}">
-                  <input class="input" type="url" placeholder="貼上新的 Google Maps 連結..." value="${state.mapOverrides[key] || ""}" />
+                <div class="map-editor edit-only ${mapEditorOpen ? "open" : ""}" data-editor="${key}">
+                  <input class="input" type="url" placeholder="貼上新的 Google Maps 連結..." value="${escapeHtml(state.mapOverrides[key] || "")}" />
                   <div class="map-editor-actions">
                     <button class="mini-btn primary" data-save-map="${key}">儲存</button>
                     <button class="mini-btn" data-clear-map="${key}">還原預設</button>
                   </div>
                 </div>
               ` : ""}
+              <div class="note-editor edit-only ${noteEditorOpen ? "open" : ""}" data-note-editor="${key}">
+                <textarea class="textarea" placeholder="輸入或修正這一站的筆記...">${escapeHtml(noteText)}</textarea>
+                <div class="map-editor-actions">
+                  <button class="mini-btn primary" data-save-note="${key}">儲存</button>
+                  <button class="mini-btn" data-clear-note="${key}">還原預設</button>
+                </div>
+              </div>
             </div>
           </div>
         `;
       }).join("");
 
       if (!isReadonly) {
+        tl.querySelectorAll("[data-stop-check]").forEach(el => el.addEventListener("click", () => {
+          const k = el.dataset.stopCheck;
+          state.checks[k] = !state.checks[k];
+          save(); renderDay(); renderPrep();
+        }));
+
         tl.querySelectorAll(".bookmark").forEach(b => b.addEventListener("click", () => {
           const k = b.dataset.k;
           state.bookmarks = state.bookmarks.includes(k) ? state.bookmarks.filter(x => x !== k) : [...state.bookmarks, k];
           save(); renderDay();
         }));
 
-        tl.querySelectorAll(".edit-map-btn").forEach(b => b.addEventListener("click", () => {
+        tl.querySelectorAll(".edit-map-btn[data-edit]").forEach(b => b.addEventListener("click", () => {
           const k = b.dataset.edit;
           if (openMapEditors.has(k)) openMapEditors.delete(k); else openMapEditors.add(k);
           renderDay();
@@ -879,6 +968,27 @@
           const k = b.dataset.clearMap;
           delete state.mapOverrides[k];
           openMapEditors.delete(k);
+          save(); renderDay();
+        }));
+
+        tl.querySelectorAll("[data-edit-note]").forEach(b => b.addEventListener("click", () => {
+          const k = b.dataset.editNote;
+          if (openNoteEditors.has(k)) openNoteEditors.delete(k); else openNoteEditors.add(k);
+          renderDay();
+        }));
+
+        tl.querySelectorAll("[data-save-note]").forEach(b => b.addEventListener("click", () => {
+          const k = b.dataset.saveNote;
+          const ta = tl.querySelector(`[data-note-editor="${k}"] textarea`);
+          state.noteOverrides[k] = ta.value.trim();
+          openNoteEditors.delete(k);
+          save(); renderDay();
+        }));
+
+        tl.querySelectorAll("[data-clear-note]").forEach(b => b.addEventListener("click", () => {
+          const k = b.dataset.clearNote;
+          delete state.noteOverrides[k];
+          openNoteEditors.delete(k);
           save(); renderDay();
         }));
       }
