@@ -231,7 +231,7 @@
     .day-title { font-size: 15px; font-weight: 900; margin: 2px 0; }
     .day-sub { font-size: 12px; font-weight: 700; color: var(--muted); }
 
-    .filter-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .filter-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
     .input, .select, .textarea {
       width: 100%;
       border: var(--border);
@@ -253,6 +253,22 @@
       font-size: 12px;
       font-weight: 900;
     }
+
+    .search-hint {
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-hint.show { display: flex; }
 
     .timeline { position: relative; padding-left: 64px; }
     .timeline::before {
@@ -527,9 +543,10 @@
       <div class="day-banner" id="dayBanner"></div>
 
       <div class="filter-bar">
-        <input class="input" id="stopSearch" placeholder="搜尋當日景點、餐廳或交通..." />
+        <input class="input" id="stopSearch" placeholder="搜尋日期、時間（如 12/28、09:00、1800）、景點或餐廳..." />
         <span class="count-badge" id="stopCount">0 站</span>
       </div>
+      <div class="search-hint" id="searchHint"></div>
 
       <div class="timeline" id="timeline"></div>
     </section>
@@ -810,6 +827,7 @@
     const openMapEditors = new Set();
     const openNoteEditors = new Set();
     const openCiEditors = new Set();
+    let autoJumpedQuery = "";
 
     const escapeHtml = (str = "") => String(str)
       .replace(/&/g, "&amp;")
@@ -836,7 +854,74 @@
         : (stop.note || "");
     }
 
+    function normalizeQuery(q) {
+      return q.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function buildDaySearchBlob(d, dayIdx) {
+      const year = Number(d.date.split("/")[0]) >= 12 ? "2026" : "2027";
+      const fullDate = `${year}/${d.date}`;
+      const compactDate = d.date.replace("/", "");
+      const dayNum = d.day.replace(/\D+/g, "");
+      const stopsText = d.stops.map((s, rawIdx) => {
+        const key = `${dayIdx}-${rawIdx}`;
+        const noColonTime = (s.time || "").replace(":", "");
+        return `${s.time || ""} ${noColonTime} ${s.name} ${getStopNote(s, key)} ${s.transit || ""} ${s.meal || ""} ${(s.items || []).join(" ")}`;
+      }).join(" ");
+      return `${d.day} day${dayNum} ${d.date} ${fullDate} ${compactDate} ${d.week} ${d.title} ${d.hotel} ${stopsText}`.toLowerCase();
+    }
+
+    function matchesStopQuery(d, dayIdx, s, rawIdx, q) {
+      if (!q) return true;
+      const key = `${dayIdx}-${rawIdx}`;
+      const year = Number(d.date.split("/")[0]) >= 12 ? "2026" : "2027";
+      const compactQ = q.replace(/[:/]/g, "");
+      const dayMatch = `${d.day} ${d.date} ${year}/${d.date} ${d.date.replace("/", "")} ${d.week} ${d.title}`.toLowerCase().includes(q)
+        || (compactQ.length >= 3 && `${d.date.replace("/", "")} ${year}${d.date.replace("/", "")}`.includes(compactQ));
+      if (dayMatch) return true;
+
+      const timeStr = (s.time || "").toLowerCase();
+      const timeCompact = timeStr.replace(":", "");
+      const timeHit = timeStr.includes(q) || (compactQ.length >= 2 && timeCompact.includes(compactQ));
+      const textHit = `${s.name} ${getStopNote(s, key)} ${s.transit || ""} ${s.meal || ""} ${(s.items || []).join(" ")}`.toLowerCase().includes(q);
+      return timeHit || textHit;
+    }
+
+    function findMatchingDayIndices(q) {
+      if (!q) return [];
+      const compactQ = q.replace(/[:/]/g, "");
+      const hits = [];
+      DAYS.forEach((d, dayIdx) => {
+        const blob = buildDaySearchBlob(d, dayIdx);
+        const hasStopMatch = d.stops.some((s, rawIdx) => matchesStopQuery(d, dayIdx, s, rawIdx, q));
+        if (blob.includes(q) || (compactQ.length >= 3 && blob.includes(compactQ)) || hasStopMatch) {
+          hits.push(dayIdx);
+        }
+      });
+      return hits;
+    }
+
     function renderDay() {
+      const q = normalizeQuery(document.getElementById("stopSearch").value);
+      const hintEl = document.getElementById("searchHint");
+
+      if (q && autoJumpedQuery !== q) {
+        const currentDay = DAYS[state.dayIdx];
+        const currentHasMatch = currentDay.stops.some((s, rawIdx) => matchesStopQuery(currentDay, state.dayIdx, s, rawIdx, q));
+        if (!currentHasMatch) {
+          const matchingDays = findMatchingDayIndices(q);
+          if (matchingDays.length > 0) {
+            state.dayIdx = matchingDays[0];
+            autoJumpedQuery = q;
+            save();
+          }
+        } else {
+          autoJumpedQuery = q;
+        }
+      } else if (!q) {
+        autoJumpedQuery = "";
+      }
+
       const stepper = document.getElementById("dateStepper");
       stepper.innerHTML = DAYS.map((d, i) => `
         <button class="date-node ${i === state.dayIdx ? "active" : ""}" data-i="${i}">
@@ -859,11 +944,34 @@
         </div>
       `;
 
-      const q = document.getElementById("stopSearch").value.trim().toLowerCase();
-      const rows = d.stops.map((s, rawIdx) => ({ s, rawIdx, key: `${state.dayIdx}-${rawIdx}` })).filter(({ s, key }) =>
-        !q || `${s.name} ${getStopNote(s, key)} ${s.transit || ""} ${s.meal || ""} ${(s.items || []).join(" ")}`.toLowerCase().includes(q)
-      );
+      const matchingDays = q ? findMatchingDayIndices(q) : [];
+      const dayLevelOnlyMatch = q && buildDaySearchBlob(d, state.dayIdx).includes(q.replace(/[:/]/g, ""))
+        && !d.stops.some((s, rawIdx) => matchesStopQuery(d, state.dayIdx, s, rawIdx, q));
+
+      const rows = d.stops
+        .map((s, rawIdx) => ({ s, rawIdx, key: `${state.dayIdx}-${rawIdx}` }))
+        .filter(({ s, rawIdx }) => !q || dayLevelOnlyMatch || matchesStopQuery(d, state.dayIdx, s, rawIdx, q));
+
       document.getElementById("stopCount").textContent = `${rows.length} 站`;
+
+      if (q && matchingDays.length > 0) {
+        const dayButtons = matchingDays.map(i =>
+          `<button class="mini-btn ${i === state.dayIdx ? "primary" : ""}" data-jump-day="${i}">${DAYS[i].date}（${DAYS[i].day}）</button>`
+        ).join(" ");
+        hintEl.innerHTML = `<span>🔎 符合「${escapeHtml(q)}」的日期：</span><span style="display:flex;gap:6px;flex-wrap:wrap;">${dayButtons}</span>`;
+        hintEl.classList.add("show");
+        hintEl.querySelectorAll("[data-jump-day]").forEach(btn => btn.addEventListener("click", () => {
+          state.dayIdx = Number(btn.dataset.jumpDay);
+          autoJumpedQuery = q;
+          save(); renderDay();
+        }));
+      } else if (q) {
+        hintEl.innerHTML = `<span>🔎 找不到符合「${escapeHtml(q)}」的日期或行程</span>`;
+        hintEl.classList.add("show");
+      } else {
+        hintEl.innerHTML = "";
+        hintEl.classList.remove("show");
+      }
 
       const tl = document.getElementById("timeline");
       tl.innerHTML = rows.map(({ s, rawIdx, key }) => {
@@ -1029,148 +1137,4 @@
       document.getElementById("ciList").innerHTML = list.map(c => {
         const isUrl = /^https?:\/\//i.test(c.note || "");
         const noteHtml = c.note
-          ? (isUrl ? ` <a href="${c.note}" target="_blank" rel="noopener">📍 地圖</a>` : ` <small style="color:var(--muted);">(${c.note})</small>`)
-          : "";
-        const isEditing = !isReadonly && openCiEditors.has(c.id);
-
-        return `
-          <div class="ci-card ${c.done ? "done" : ""}" data-id="${c.id}">
-            <div class="ci-top">
-              <span class="ci-toggle" data-toggle="${c.id}">${c.done ? "✅" : "🛍️"}</span>
-              <span class="ci-title"><b>${c.name}</b>${noteHtml}</span>
-              <span class="tag">${c.area}</span>
-              <button class="mini-btn edit-only" data-edit-ci="${c.id}">✏️ 編輯</button>
-              <button class="mini-btn danger edit-only" data-del-ci="${c.id}">🗑️</button>
-            </div>
-            <div class="ci-editor edit-only ${isEditing ? "open" : ""}" data-ci-editor="${c.id}">
-              <input class="input ci-edit-name" value="${c.name.replace(/"/g, "&quot;")}" placeholder="品項名稱" style="margin-bottom:6px;" />
-              <div class="row-2" style="grid-template-columns:1fr 110px;margin-top:0;">
-                <input class="input ci-edit-note" value="${(c.note || "").replace(/"/g, "&quot;")}" placeholder="Google Maps 連結或備註" />
-                <select class="select ci-edit-area">
-                  <option value="大阪" ${c.area === "大阪" ? "selected" : ""}>大阪</option>
-                  <option value="京都" ${c.area === "京都" ? "selected" : ""}>京都</option>
-                  <option value="奈良" ${c.area === "奈良" ? "selected" : ""}>奈良</option>
-                </select>
-              </div>
-              <div class="ci-actions">
-                <button class="mini-btn primary" data-save-ci="${c.id}">儲存</button>
-                <button class="mini-btn" data-cancel-ci="${c.id}">取消</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      if (!isReadonly) {
-        document.querySelectorAll("[data-toggle]").forEach(el => el.addEventListener("click", () => {
-          const item = state.checkins.find(x => x.id === el.dataset.toggle);
-          if (!item) return;
-          item.done = !item.done;
-          save(); renderCheckins();
-        }));
-
-        document.querySelectorAll("[data-edit-ci]").forEach(btn => btn.addEventListener("click", () => {
-          const id = btn.dataset.editCi;
-          if (openCiEditors.has(id)) openCiEditors.delete(id); else openCiEditors.add(id);
-          renderCheckins();
-        }));
-
-        document.querySelectorAll("[data-cancel-ci]").forEach(btn => btn.addEventListener("click", () => {
-          openCiEditors.delete(btn.dataset.cancelCi);
-          renderCheckins();
-        }));
-
-        document.querySelectorAll("[data-save-ci]").forEach(btn => btn.addEventListener("click", () => {
-          const id = btn.dataset.saveCi;
-          const card = document.querySelector(`[data-ci-editor="${id}"]`);
-          const item = state.checkins.find(x => x.id === id);
-          if (!card || !item) return;
-          const nextName = card.querySelector(".ci-edit-name").value.trim();
-          if (!nextName) return;
-          item.name = nextName;
-          item.note = card.querySelector(".ci-edit-note").value.trim();
-          item.area = card.querySelector(".ci-edit-area").value;
-          openCiEditors.delete(id);
-          save(); renderCheckins();
-        }));
-
-        document.querySelectorAll("[data-del-ci]").forEach(btn => btn.addEventListener("click", () => {
-          const id = btn.dataset.delCi;
-          state.checkins = state.checkins.filter(x => x.id !== id);
-          openCiEditors.delete(id);
-          save(); renderCheckins();
-        }));
-      }
-    }
-
-    document.getElementById("stopSearch").addEventListener("input", renderDay);
-    document.getElementById("addPrepBtn")?.addEventListener("click", () => {
-      if (isReadonly) return;
-      const inp = document.getElementById("customPrepInput");
-      const v = inp.value.trim();
-      if (!v) return;
-      state.customPrep.push(v); inp.value = "";
-      save(); renderPrep();
-    });
-    document.getElementById("addCiBtn")?.addEventListener("click", () => {
-      if (isReadonly) return;
-      const name = document.getElementById("ciName").value.trim();
-      const note = document.getElementById("ciNote").value.trim();
-      const area = document.getElementById("ciArea").value;
-      if (!name) return;
-      state.checkins.unshift({ id: `ci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, name, note, area, done: false });
-      document.getElementById("ciName").value = "";
-      document.getElementById("ciNote").value = "";
-      save(); renderCheckins();
-    });
-    document.getElementById("ciFilter").addEventListener("change", renderCheckins);
-
-    const topBtn = document.getElementById("topBtn");
-    window.addEventListener("scroll", () => topBtn.style.display = scrollY > 360 ? "block" : "none");
-    topBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
-
-    const countdownBox = document.getElementById("countdownBox");
-    const target = new Date("2026-12-26T09:00:00+08:00").getTime();
-    const pad = n => String(n).padStart(2, "0");
-    let timerId = null;
-    const tick = () => {
-      let diff = target - Date.now();
-      if (diff <= 0) {
-        countdownBox?.classList.add("expired");
-        if (timerId !== null) {
-          clearInterval(timerId);
-          timerId = null;
-        }
-        return;
-      }
-      countdownBox?.classList.remove("expired");
-      document.getElementById("cd-d").textContent = Math.floor(diff / 86400000); diff %= 86400000;
-      document.getElementById("cd-h").textContent = pad(Math.floor(diff / 3600000)); diff %= 3600000;
-      document.getElementById("cd-m").textContent = pad(Math.floor(diff / 60000)); diff %= 60000;
-      document.getElementById("cd-s").textContent = pad(Math.floor(diff / 1000));
-    };
-    tick();
-    if (target > Date.now()) timerId = setInterval(tick, 1000);
-
-    const codeMap = {0:"晴朗",1:"大致晴朗",2:"局部多雲",3:"陰天",45:"霧",61:"小雨",63:"中雨",71:"小雪",80:"陣雨"};
-    async function loadWeather() {
-      await Promise.all([...document.querySelectorAll("[data-lat]")].map(async card => {
-        card.querySelector(".w-code").textContent = "載入中";
-        try {
-          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${card.dataset.lat}&longitude=${card.dataset.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1`);
-          const data = await res.json();
-          card.querySelector(".w-temp").textContent = Math.round(data.current.temperature_2m) + "°C";
-          card.querySelector(".w-code").textContent = codeMap[data.current.weather_code] || "更新";
-          card.querySelector(".w-rain").textContent = (data.daily.precipitation_probability_max?.[0] ?? "--") + "%";
-          card.querySelector(".w-wind").textContent = Math.round(data.current.wind_speed_10m ?? 0) + "km/h";
-        } catch {
-          card.querySelector(".w-code").textContent = "離線";
-        }
-      }));
-    }
-    document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
-
-    renderDay(); renderPrep(); renderCheckins(); loadWeather();
-  </script>
-</body>
-</html>
+          ? (isUrl ? ` <a href="${c.note}" target="_blank" rel="noopener">📍 地圖</a>` :
