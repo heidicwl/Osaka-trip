@@ -543,7 +543,7 @@
       <div class="day-banner" id="dayBanner"></div>
 
       <div class="filter-bar">
-        <input class="input" id="stopSearch" placeholder="搜尋日期、時間（如 12/28、09:00、1800）、景點或餐廳..." />
+        <input class="input" id="stopSearch" placeholder="搜尋日期、時間（如 12/28、14:00、2點半、下午）、景點或餐廳..." />
         <span class="count-badge" id="stopCount">0 站</span>
       </div>
       <div class="search-hint" id="searchHint"></div>
@@ -854,8 +854,49 @@
         : (stop.note || "");
     }
 
+    function toMinutes(timeStr) {
+      const m = String(timeStr || "").match(/(\d{1,2})\s*[:：]\s*(\d{2})/);
+      if (!m) return null;
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
+
+    function parseQueryMinutes(q) {
+      const colon = q.match(/^(\d{1,2})[:：](\d{1,2})$/);
+      if (colon) return Number(colon[1]) * 60 + Number(colon[2]);
+
+      const zh = q.match(/^(\d{1,2})\s*點(?:\s*(半|(\d{1,2})\s*分?))?$/);
+      if (zh) {
+        const h = Number(zh[1]);
+        const min = zh[2] === "半" ? 30 : Number(zh[3] || 0);
+        return h * 60 + min;
+      }
+
+      const digits = q.match(/^(\d{3,4})$/);
+      if (digits) {
+        const s = digits[1];
+        const h = Number(s.slice(0, s.length - 2));
+        const min = Number(s.slice(-2));
+        if (min < 60) return h * 60 + min;
+      }
+      return null;
+    }
+
+    function matchesPeriodKeyword(mins, q) {
+      if (mins === null) return false;
+      if (/(早上|上午|morning)/.test(q)) return mins < 12 * 60;
+      if (/(中午|noon)/.test(q)) return mins >= 11 * 60 && mins < 13 * 60 + 30;
+      if (/(下午|afternoon)/.test(q)) return mins >= 12 * 60 && mins < 17 * 60 + 30;
+      if (/(晚上|傍晚|夜晚|night|evening)/.test(q)) return mins >= 17 * 60;
+      return false;
+    }
+
     function normalizeQuery(q) {
-      return q.trim().toLowerCase().replace(/\s+/g, " ");
+      return q
+        .trim()
+        .toLowerCase()
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+        .replace(/：/g, ":")
+        .replace(/\s+/g, " ");
     }
 
     function buildDaySearchBlob(d, dayIdx) {
@@ -876,15 +917,29 @@
       const key = `${dayIdx}-${rawIdx}`;
       const year = Number(d.date.split("/")[0]) >= 12 ? "2026" : "2027";
       const compactQ = q.replace(/[:/]/g, "");
-      const dayMatch = `${d.day} ${d.date} ${year}/${d.date} ${d.date.replace("/", "")} ${d.week} ${d.title}`.toLowerCase().includes(q)
-        || (compactQ.length >= 3 && `${d.date.replace("/", "")} ${year}${d.date.replace("/", "")}`.includes(compactQ));
+
+      const dayMatch =
+        `${d.day} ${d.date} ${year}/${d.date} ${d.date.replace("/", "")} ${d.week} ${d.title}`.toLowerCase().includes(q) ||
+        (compactQ.length >= 3 && `${d.date.replace("/", "")} ${year}${d.date.replace("/", "")}`.includes(compactQ));
       if (dayMatch) return true;
 
       const timeStr = (s.time || "").toLowerCase();
       const timeCompact = timeStr.replace(":", "");
-      const timeHit = timeStr.includes(q) || (compactQ.length >= 2 && timeCompact.includes(compactQ));
-      const textHit = `${s.name} ${getStopNote(s, key)} ${s.transit || ""} ${s.meal || ""} ${(s.items || []).join(" ")}`.toLowerCase().includes(q);
-      return timeHit || textHit;
+      const stopMins = toMinutes(timeStr);
+      const queryMins = parseQueryMinutes(q);
+
+      const exactOrPrefixTime =
+        timeStr.includes(q) ||
+        (compactQ.length >= 1 && timeCompact.startsWith(compactQ));
+      const nearTime =
+        queryMins !== null && stopMins !== null && Math.abs(stopMins - queryMins) <= 30;
+      const periodMatch = matchesPeriodKeyword(stopMins, q);
+
+      const textHit = `${s.name} ${getStopNote(s, key)} ${s.transit || ""} ${s.meal || ""} ${(s.items || []).join(" ")}`
+        .toLowerCase()
+        .includes(q);
+
+      return exactOrPrefixTime || nearTime || periodMatch || textHit;
     }
 
     function findMatchingDayIndices(q) {
@@ -1137,4 +1192,151 @@
       document.getElementById("ciList").innerHTML = list.map(c => {
         const isUrl = /^https?:\/\//i.test(c.note || "");
         const noteHtml = c.note
-          ? (isUrl ? ` <a href="${c.note}" target="_blank" rel="noopener">📍 地圖</a>` :
+          ? (isUrl ? ` <a href="${c.note}" target="_blank" rel="noopener">📍 地圖</a>` : ` <small style="color:var(--muted);">(${c.note})</small>`)
+          : "";
+        const isEditing = !isReadonly && openCiEditors.has(c.id);
+
+        return `
+          <div class="ci-card ${c.done ? "done" : ""}" data-id="${c.id}">
+            <div class="ci-top">
+              <span class="ci-toggle" data-toggle="${c.id}">${c.done ? "✅" : "🛍️"}</span>
+              <span class="ci-title"><b>${c.name}</b>${noteHtml}</span>
+              <span class="tag">${c.area}</span>
+              <button class="mini-btn edit-only" data-edit-ci="${c.id}">✏️ 編輯</button>
+              <button class="mini-btn danger edit-only" data-del-ci="${c.id}">🗑️</button>
+            </div>
+            <div class="ci-editor edit-only ${isEditing ? "open" : ""}" data-ci-editor="${c.id}">
+              <input class="input ci-edit-name" value="${c.name.replace(/"/g, "&quot;")}" placeholder="品項名稱" style="margin-bottom:6px;" />
+              <div class="row-2" style="grid-template-columns:1fr 110px;margin-top:0;">
+                <input class="input ci-edit-note" value="${(c.note || "").replace(/"/g, "&quot;")}" placeholder="Google Maps 連結或備註" />
+                <select class="select ci-edit-area">
+                  <option value="大阪" ${c.area === "大阪" ? "selected" : ""}>大阪</option>
+                  <option value="京都" ${c.area === "京都" ? "selected" : ""}>京都</option>
+                  <option value="奈良" ${c.area === "奈良" ? "selected" : ""}>奈良</option>
+                </select>
+              </div>
+              <div class="ci-actions">
+                <button class="mini-btn primary" data-save-ci="${c.id}">儲存</button>
+                <button class="mini-btn" data-cancel-ci="${c.id}">取消</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (!isReadonly) {
+        document.querySelectorAll("[data-toggle]").forEach(el => el.addEventListener("click", () => {
+          const item = state.checkins.find(x => x.id === el.dataset.toggle);
+          if (!item) return;
+          item.done = !item.done;
+          save(); renderCheckins();
+        }));
+
+        document.querySelectorAll("[data-edit-ci]").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.dataset.editCi;
+          if (openCiEditors.has(id)) openCiEditors.delete(id); else openCiEditors.add(id);
+          renderCheckins();
+        }));
+
+        document.querySelectorAll("[data-cancel-ci]").forEach(btn => btn.addEventListener("click", () => {
+          openCiEditors.delete(btn.dataset.cancelCi);
+          renderCheckins();
+        }));
+
+        document.querySelectorAll("[data-save-ci]").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.dataset.saveCi;
+          const card = document.querySelector(`[data-ci-editor="${id}"]`);
+          const item = state.checkins.find(x => x.id === id);
+          if (!card || !item) return;
+          const nextName = card.querySelector(".ci-edit-name").value.trim();
+          if (!nextName) return;
+          item.name = nextName;
+          item.note = card.querySelector(".ci-edit-note").value.trim();
+          item.area = card.querySelector(".ci-edit-area").value;
+          openCiEditors.delete(id);
+          save(); renderCheckins();
+        }));
+
+        document.querySelectorAll("[data-del-ci]").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.dataset.delCi;
+          state.checkins = state.checkins.filter(x => x.id !== id);
+          openCiEditors.delete(id);
+          save(); renderCheckins();
+        }));
+      }
+    }
+
+    document.getElementById("stopSearch").addEventListener("input", () => {
+      autoJumpedQuery = "";
+      renderDay();
+    });
+    document.getElementById("addPrepBtn")?.addEventListener("click", () => {
+      if (isReadonly) return;
+      const inp = document.getElementById("customPrepInput");
+      const v = inp.value.trim();
+      if (!v) return;
+      state.customPrep.push(v); inp.value = "";
+      save(); renderPrep();
+    });
+    document.getElementById("addCiBtn")?.addEventListener("click", () => {
+      if (isReadonly) return;
+      const name = document.getElementById("ciName").value.trim();
+      const note = document.getElementById("ciNote").value.trim();
+      const area = document.getElementById("ciArea").value;
+      if (!name) return;
+      state.checkins.unshift({ id: `ci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, name, note, area, done: false });
+      document.getElementById("ciName").value = "";
+      document.getElementById("ciNote").value = "";
+      save(); renderCheckins();
+    });
+    document.getElementById("ciFilter").addEventListener("change", renderCheckins);
+
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => topBtn.style.display = scrollY > 360 ? "block" : "none");
+    topBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+    const countdownBox = document.getElementById("countdownBox");
+    const target = new Date("2026-12-26T09:00:00+08:00").getTime();
+    const pad = n => String(n).padStart(2, "0");
+    let timerId = null;
+    const tick = () => {
+      let diff = target - Date.now();
+      if (diff <= 0) {
+        countdownBox?.classList.add("expired");
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        return;
+      }
+      countdownBox?.classList.remove("expired");
+      document.getElementById("cd-d").textContent = Math.floor(diff / 86400000); diff %= 86400000;
+      document.getElementById("cd-h").textContent = pad(Math.floor(diff / 3600000)); diff %= 3600000;
+      document.getElementById("cd-m").textContent = pad(Math.floor(diff / 60000)); diff %= 60000;
+      document.getElementById("cd-s").textContent = pad(Math.floor(diff / 1000));
+    };
+    tick();
+    if (target > Date.now()) timerId = setInterval(tick, 1000);
+
+    const codeMap = {0:"晴朗",1:"大致晴朗",2:"局部多雲",3:"陰天",45:"霧",61:"小雨",63:"中雨",71:"小雪",80:"陣雨"};
+    async function loadWeather() {
+      await Promise.all([...document.querySelectorAll("[data-lat]")].map(async card => {
+        card.querySelector(".w-code").textContent = "載入中";
+        try {
+          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${card.dataset.lat}&longitude=${card.dataset.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1`);
+          const data = await res.json();
+          card.querySelector(".w-temp").textContent = Math.round(data.current.temperature_2m) + "°C";
+          card.querySelector(".w-code").textContent = codeMap[data.current.weather_code] || "更新";
+          card.querySelector(".w-rain").textContent = (data.daily.precipitation_probability_max?.[0] ?? "--") + "%";
+          card.querySelector(".w-wind").textContent = Math.round(data.current.wind_speed_10m ?? 0) + "km/h";
+        } catch {
+          card.querySelector(".w-code").textContent = "離線";
+        }
+      }));
+    }
+    document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
+
+    renderDay(); renderPrep(); renderCheckins(); loadWeather();
+  </script>
+</body>
+</html>
